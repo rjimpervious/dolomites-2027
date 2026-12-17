@@ -171,6 +171,13 @@
   dl.facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
   dl.facts dt { color: var(--muted); }
   dl.facts dd { margin: 0; }
+  .yt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .yt a { text-decoration: none; display: flex; flex-direction: column; gap: 4px; }
+  .yt .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #2c343c; }
+  .yt .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt .play { position: absolute; inset: 0; margin: auto; width: 40px; height: 28px; border-radius: 8px; background: rgba(220,30,30,.9); color: #fff; display: grid; place-items: center; font-size: 13px; }
+  .yt-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .yt-src { font-size: 11.5px; color: var(--muted); }
   .reels { display: flex; flex-wrap: wrap; gap: 8px; }
   .reels a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
   .reels a::before { content: "▶ "; color: var(--c, var(--accent)); }
@@ -390,8 +397,7 @@ const PHOTOS = {
   odleGeisleralm: { file: "Gruppo delle Odle dalla malga Geisleralm.jpg", alt: "The Geisler peaks from Geisleralm", place: "The Geisler peaks from Geisleralm", author: "Llorenzi", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
   schlueter: { file: "Schlüterhütte 01.jpg", alt: "Schlüterhütte on its grassy saddle", place: "Schlüterhütte, our hut for two nights", author: "Clemens Stockner", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
   putia: { file: "Peitlerkofel, 2875 m.jpg", alt: "Sass de Putia (Peitlerkofel), 2,875 m", place: "Sass de Putia, 2,875 m, Saturday's summit", author: "2015 Michael 2015", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
-  odleHut: { file: "Rifugio delle odle.jpg", alt: "Geisleralm hut below the Geisler peaks", place: "Geisleralm below the Geisler, on the Munkel trail", author: "Simonbed80", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
-  geisleralm: { src: "img/geisleralm.jpg", alt: "Geisleralm hut in front of the Geisler peaks", place: "Geisleralm and the Geisler peaks, Val di Funes", author: "", license: "", licenseUrl: "", page: "" }
+  odleHut: { file: "Rifugio delle odle.jpg", alt: "Geisleralm hut below the Geisler peaks", place: "Geisleralm below the Geisler peaks, Val di Funes", author: "Simonbed80", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" }
 };
 for (const p of Object.values(PHOTOS)) { if (p.file) { p.src = FP(p.file); p.page = PAGE(p.file); } }
 
@@ -434,6 +440,10 @@ const OPTIONS = [
     reels: [
       ["TikTok: Rifugio Nuvolau", tiktok("rifugio nuvolau")],
       ["Instagram: @rifugio.nuvolau reels", insta("rifugio.nuvolau")]
+    ],
+    yt: [
+      ["DShTkIjg8l4", "Cinque Torri → Averau → Nuvolau"],
+      ["FRkoNAmuhcg", "The 4-hut loop from Passo Giau"]
     ]
   },
   {
@@ -469,6 +479,10 @@ const OPTIONS = [
     reels: [
       ["TikTok: Kölner Hütte → Santner Pass", "https://www.tiktok.com/@vivchowvals/video/7551186242587675926"],
       ["Instagram: @santnerpass reels", insta("santnerpass")]
+    ],
+    yt: [
+      ["Q364cT-hmCQ", "Santner ferrata: Kölner Hütte → Santner Pass → Gartl"],
+      ["OjlLYmWXaeo", "What the B/C ferrata really looks like"]
     ]
   },
   {
@@ -478,7 +492,7 @@ const OPTIONS = [
     tagline: "Easiest: best by train, easiest hut to book",
     sub: "Brixen area · Thu–Sun · train + bus (or van)",
     blurb: "The gentlest and easiest to book. Geisler north faces on the Adolf Munkel trail, two nights in the same big hut, and the 2,875 m Sass de Putia with day packs.",
-    photos: ["geisleralm", "odleGeisleralm", "schlueter", "putia", "odleHut"],
+    photos: ["odleHut", "odleGeisleralm", "schlueter", "putia"],
     topPeak: 2875,
     peaks: [
       { elev: 2875, name: "Sass de Putia", how: "last 100–150 m partly cabled (I/A)", cross: true },
@@ -503,6 +517,10 @@ const OPTIONS = [
       ["TikTok: Sass de Putia", tiktok("sass de putia")],
       ["Instagram: @geisleralm reels", insta("geisleralm")],
       ["Instagram: @schlueterhuette_rifugiogenova", insta("schlueterhuette_rifugiogenova")]
+    ],
+    yt: [
+      ["FHNEgdLgTxM", "Geisleralm → Munkel trail → Schlüterhütte"],
+      ["2yCrNA2SjJk", "Sass de Putia summit and loop"]
     ]
   },
   {
@@ -512,7 +530,7 @@ const OPTIONS = [
     tagline: "Best of both: longest trip, van only",
     sub: "Wed–Sun · van only",
     blurb: "The best of C and A in five days. Most hiking and the most driving, all of it on our one driver.",
-    photos: ["geisleralm", "putia", "averauHut", "cinqueSunset"],
+    photos: ["odleHut", "putia", "averauHut", "cinqueSunset"],
     topPeak: 2875,
     peaks: [
       { elev: 2875, name: "Sass de Putia", how: "from Würzjoch, top part cabled (I/A)", cross: true },
@@ -538,6 +556,10 @@ const OPTIONS = [
     reels: [
       ["TikTok: Rifugio Nuvolau", tiktok("rifugio nuvolau")],
       ["Instagram: @geisleralm reels", insta("geisleralm")]
+    ],
+    yt: [
+      ["Oq0tbuA6-ww", "Adolf Munkel trail to Geisleralm (4K)"],
+      ["DShTkIjg8l4", "Cinque Torri → Averau → Nuvolau"]
     ]
   }
 ];
@@ -766,6 +788,19 @@ function renderOptions() {
     body.append(dl);
 
     body.append(el("h3", null, "Watch videos"));
+    if (o.yt && o.yt.length) {
+      const ytw = el("div", { class: "yt" });
+      for (const [id, title] of o.yt) {
+        const a = el("a", { href: "https://www.youtube.com/watch?v=" + id, target: "_blank", rel: "noopener" });
+        const th = el("div", { class: "thumb" });
+        const im = el("img", { src: "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", alt: "", loading: "lazy" });
+        im.addEventListener("error", () => im.remove());
+        th.append(im, el("span", { class: "play", "aria-hidden": "true" }, "▶"));
+        a.append(th, el("span", { class: "yt-title" }, title), el("span", { class: "yt-src" }, "YouTube"));
+        ytw.append(a);
+      }
+      body.append(ytw);
+    }
     const reels = el("div", { class: "reels" });
     for (const [label, href] of o.reels) reels.append(el("a", { href, target: "_blank", rel: "noopener" }, label));
     body.append(reels);
