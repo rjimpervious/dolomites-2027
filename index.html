@@ -63,11 +63,12 @@
 
   .hero { position: relative; min-height: min(78svh, 620px); display: flex; align-items: flex-end; color: #fff; background: #3b4650; overflow: hidden; }
   .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.7) 100%); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,.50) 35%, rgba(0,0,0,.78) 100%); }
   .hero .wrap { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 22px; width: 100%; }
-  .eyebrow { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; opacity: .9; }
+  .eyebrow { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+  .hero .eyebrow, .hero h1, .hero p { text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 2px 12px rgba(0,0,0,.45); }
   .hero h1 { font-size: clamp(34px, 9vw, 54px); line-height: 1.02; margin: 6px 0 10px; }
-  .hero p { font-size: 17px; max-width: 520px; opacity: .95; }
+  .hero p { font-size: 17px; max-width: 520px; }
   .langs { position: absolute; left: 10px; top: 10px; z-index: 2; display: flex; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 3px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .langs button { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: transparent; border: 0; border-radius: 999px; padding: 5px 11px; cursor: pointer; }
   .langs button.on { background: #fff; color: #1d232a; }
@@ -76,19 +77,20 @@
   .navlangs button.on { background: var(--accent); color: var(--accent-ink); }
   .hero .credit { max-width: calc(100% - 210px); text-align: right; line-height: 1.3; position: absolute; right: 8px; top: 8px; z-index: 1; font-size: 11px; opacity: .75; text-decoration: none; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
-  .pill { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
-  .counter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 10px 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .pill { background: rgba(0,0,0,.42); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+  .counter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 10px 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .counter strong { font-size: 28px; line-height: 1; }
   .counter .lbl { font-size: 14px; opacity: .9; }
   .counter .lead { font-size: 14px; flex-basis: 100%; opacity: .95; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 0 20px; cursor: pointer; text-decoration: none; }
   .btn:disabled { opacity: .6; cursor: default; }
-  .hero .btn { margin-top: 14px; }
+  .hero .btn { margin-top: 14px; background: #fff; color: #1d232a; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
 
   nav.top { position: sticky; top: 0; z-index: 20; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   nav.top .wrap { display: flex; gap: 6px; overflow-x: auto; height: var(--nav-h); align-items: center; scrollbar-width: none; }
   nav.top .wrap::-webkit-scrollbar { display: none; }
   nav.top a { flex: 0 0 auto; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+  nav.top a.optnav { background: var(--c-soft); color: var(--c); border-color: var(--c); min-width: 38px; text-align: center; }
   nav.top a.vote { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
   .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -286,14 +288,14 @@
 <nav class="top" aria-label="Sections">
   <div class="wrap">
     <a href="#overview" data-i18n>Overview</a>
-    <a href="#opt-A">A</a>
-    <a href="#opt-B">B</a>
-    <a href="#opt-C">C</a>
-    <a href="#opt-D">D</a>
+    <a href="#vote" class="vote" data-i18n>Vote</a>
+    <a href="#opt-A" class="optnav c-A">A</a>
+    <a href="#opt-B" class="optnav c-B">B</a>
+    <a href="#opt-C" class="optnav c-C">C</a>
+    <a href="#opt-D" class="optnav c-D">D</a>
     <a href="#peaks" data-i18n>Peaks</a>
     <a href="#huts" data-i18n>Huts</a>
     <a href="#ferratas" data-i18n>Ferratas</a>
-    <a href="#vote" class="vote" data-i18n>Vote</a>
     <span class="navlangs"><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="tl">TL</button></span>
   </div>
 </nav>
