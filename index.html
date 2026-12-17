@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dolomites 2027 · Pick the trip</title>
 <meta name="description" content="Four Dolomites trip options for July 2027. Compare routes, peaks and huts, then vote.">
-<meta name="theme-color" content="#2f6b52">
+<meta name="theme-color" content="#26333f">
 <meta property="og:title" content="Dolomites 2027 · Pick the trip">
 <meta property="og:description" content="Four options, one hut night or more, a summit with a cross. Vote in 2 minutes.">
-<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cinque_torri_giussani.jpg/1280px-Cinque_torri_giussani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail">
+<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Averau%20from%20Fedare%20at%20Passo%20Giau%2C%20Belluno%2C%20Veneto%2C%20Italy%2C%202025%20October.jpg?width=1200">
 <style>
   :root {
     --bg: #f4f0e9;
@@ -16,9 +16,9 @@
     --ink: #1d232a;
     --muted: #5d6570;
     --line: #e2dbd0;
-    --accent: #2f6b52;
+    --accent: #26333f;
     --accent-ink: #ffffff;
-    --accent-soft: #e0eee6;
+    --accent-soft: #e4e9ee;
     --ok: #2f8a55;
     --maybe: #b7791f;
     --no: #8d949c;
@@ -34,9 +34,9 @@
       --ink: #eceff2;
       --muted: #a1a8b0;
       --line: #2c3138;
-      --accent: #7cc49d;
-      --accent-ink: #0e1a14;
-      --accent-soft: #1d3328;
+      --accent: #e6eaee;
+      --accent-ink: #15191d;
+      --accent-soft: #2a3139;
       --ok: #5bbd85;
       --maybe: #e0ad55;
       --no: #6b727a;
@@ -94,7 +94,7 @@
   .gcard .nums small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
   .gcard .meta { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
   .gcard .cost { font-size: 13px; font-weight: 700; margin-top: auto; }
-  .letter { flex: 0 0 auto; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  .letter { flex: 0 0 auto; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--c-soft, var(--accent-soft)); color: var(--c, var(--accent)); font-weight: 800; }
 
   .opt { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; }
   .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #3b4650; }
@@ -103,7 +103,28 @@
   .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; font-size: 12px; color: #fff; background: linear-gradient(180deg, transparent, rgba(0,0,0,.65)); }
   .gallery figcaption a { opacity: .85; }
-  .gallery .count { position: absolute; top: 8px; right: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); padding: 2px 8px; border-radius: 999px; }
+
+  .c-A { --c: #2f6690; --c-soft: #e0ebf5; }
+  .c-B { --c: #b0435a; --c-soft: #f7e2e7; }
+  .c-C { --c: #2f7552; --c-soft: #dff0e6; }
+  .c-D { --c: #946512; --c-soft: #f5ead3; }
+  @media (prefers-color-scheme: dark) {
+    .c-A { --c: #86b9e2; --c-soft: #1c2b39; }
+    .c-B { --c: #ec93a5; --c-soft: #3a2229; }
+    .c-C { --c: #7fcaa0; --c-soft: #1c3328; }
+    .c-D { --c: #e4b863; --c-soft: #372c17; }
+  }
+  .opt { border-top: 4px solid var(--c, var(--line)); }
+  .gcard { border-top: 4px solid var(--c, var(--line)); }
+  .gwrap { position: relative; }
+  .gnav { position: absolute; top: calc(50% - 22px); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 26px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0 0 3px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .gnav.prev { left: 8px; } .gnav.next { right: 8px; }
+  .gnav:disabled { opacity: 0; pointer-events: none; }
+  .gnav:hover { background: rgba(0,0,0,.65); }
+  .gdots { position: absolute; top: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+  .gdots button { pointer-events: auto; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; }
+  .gdots button.on { background: #fff; width: 20px; border-radius: 4px; }
+  .gallery:focus-visible { outline: 3px solid var(--c, var(--accent)); outline-offset: -3px; }
   .img-fallback { background: linear-gradient(135deg, #59646f, #2c343c); }
   .img-fallback img { visibility: hidden; }
   .opt-body { padding: 16px; }
@@ -111,8 +132,8 @@
   .opt-head .letter { width: 36px; height: 36px; font-size: 18px; }
   .opt-head h2 { font-size: 21px; }
   .opt-head .sub { color: var(--muted); font-size: 14px; margin: 0; }
-  .tagline { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; margin-bottom: 6px; }
-  .gtag { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+  .tagline { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--c, var(--accent)); background: var(--c-soft, var(--accent-soft)); border-radius: 999px; padding: 3px 10px; margin-bottom: 6px; }
+  .gtag { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--c, var(--accent)); background: var(--c-soft, var(--accent-soft)); border-radius: 999px; padding: 2px 9px; }
   .blurb { margin-top: 10px; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 4px; }
   .stat { background: var(--bg); border-radius: 12px; padding: 8px 6px; text-align: center; }
@@ -123,14 +144,14 @@
   .peaklist li { display: flex; align-items: baseline; gap: 10px; font-size: 15px; }
   .peaklist .elev { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 66px; }
   .peaklist .how { color: var(--muted); font-size: 13px; }
-  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 1px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--c-soft, var(--accent-soft)); color: var(--c, var(--accent)); vertical-align: 1px; }
   .tag.cross::before { content: "✝ "; }
   .tag.grey { background: var(--bg); color: var(--muted); }
 
   ol.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   ol.days li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
   .day-top { display: flex; gap: 8px; align-items: baseline; }
-  .dname { font-weight: 800; color: var(--accent); min-width: 34px; }
+  .dname { font-weight: 800; color: var(--c, var(--accent)); min-width: 34px; }
   .dtitle { font-weight: 700; }
   .route { color: var(--muted); font-size: 14px; margin: 4px 0 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -138,7 +159,7 @@
   .chip.up { color: var(--ok); }
   .chip.down { color: var(--muted); }
   .bar { height: 5px; border-radius: 99px; background: var(--bg); margin: 8px 0 6px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .bar i { display: block; height: 100%; background: var(--c, var(--accent)); border-radius: 99px; }
   .sleep { font-size: 13px; color: var(--muted); }
   .sleep b { color: var(--ink); font-weight: 600; }
   .alt { font-size: 13px; color: var(--muted); margin-top: 6px; }
@@ -152,7 +173,7 @@
   dl.facts dd { margin: 0; }
   .reels { display: flex; flex-wrap: wrap; gap: 8px; }
   .reels a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
-  .reels a::before { content: "▶ "; color: var(--accent); }
+  .reels a::before { content: "▶ "; color: var(--c, var(--accent)); }
   .tally { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; }
   .tally .lbl { color: var(--muted); margin-right: 2px; }
   .tally span.v { padding: 3px 10px; border-radius: 999px; background: var(--bg); font-weight: 700; }
@@ -225,7 +246,7 @@
 <body>
 
 <header class="hero" id="top">
-  <img id="heroImg" alt="The Cinque Torri rock towers in the Ampezzo Dolomites" fetchpriority="high">
+  <img id="heroImg" alt="" fetchpriority="high">
   <a class="credit" id="heroCredit" target="_blank" rel="noopener"></a>
   <div class="wrap">
     <div class="eyebrow">Dolomites 2027 · with friends</div>
@@ -351,104 +372,30 @@
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzOS__9m2w7X1WyB8cGP1rt69xsEDcWtqm908xT1p-Q-Qwe61fmAmoCY1d-Famg5t7suA/exec";
 
-const Q = "?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail";
-const BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0/";
-const BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
-
+const FP = n => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(n) + "?width=1280";
+const PAGE = n => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(n.replace(/ /g, "_"));
 const PHOTOS = {
-  cinque: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cinque_torri_giussani.jpg/1280px-Cinque_torri_giussani.jpg" + Q,
-    alt: "The Cinque Torri rock towers", place: "Cinque Torri",
-    author: "Mr. Spock", license: "CC BY-SA 3.0", licenseUrl: BY_SA_3,
-    page: "https://commons.wikimedia.org/wiki/File:Cinque_torri_giussani.jpg"
-  },
-  nuvolau: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Monte_Nuvolau_1.jpg/1280px-Monte_Nuvolau_1.jpg" + Q,
-    alt: "Monte Nuvolau", place: "Monte Nuvolau, 2,574 m",
-    author: "kallerna", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
-    page: "https://commons.wikimedia.org/wiki/File:Monte_Nuvolau_1.jpg"
-  },
-  gusela: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ra_Gusela%2C_view_from_its_slopes.jpg/1280px-Ra_Gusela%2C_view_from_its_slopes.jpg" + Q,
-    alt: "View from the slopes of Ra Gusela", place: "From the slopes of Ra Gusela",
-    author: "Marco Ober", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
-    page: "https://commons.wikimedia.org/wiki/File:Ra_Gusela,_view_from_its_slopes.jpg"
-  },
-  nuvolauTrail: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Forcella_Nuvolau%E2%80%93Nuvolau_lodge_trail.jpg/1280px-Forcella_Nuvolau%E2%80%93Nuvolau_lodge_trail.jpg" + Q,
-    alt: "Trail from Forcella Nuvolau up to the Nuvolau hut", place: "Trail up to Rifugio Nuvolau",
-    author: "Marco Ober", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
-    page: "https://commons.wikimedia.org/wiki/File:Forcella_Nuvolau%E2%80%93Nuvolau_lodge_trail.jpg"
-  },
-  vajolet: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Torri_del_Vaiolet.JPG/1280px-Torri_del_Vaiolet.JPG" + Q,
-    alt: "The Vajolet Towers seen from the Santner Pass", place: "Vajolet Towers from the Santner Pass",
-    author: "Vincenzo Gianferrari Pini", license: "CC BY-SA 2.5 IT", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/it/",
-    page: "https://commons.wikimedia.org/wiki/File:Torri_del_Vaiolet.JPG"
-  },
-  gartl: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Gartlh%C3%BCtte_und_Vajolett%C3%BCrme.jpg/1280px-Gartlh%C3%BCtte_und_Vajolett%C3%BCrme.jpg" + Q,
-    alt: "Gartlhütte below the Vajolet Towers", place: "Gartlhütte, our hut night, below the Vajolet Towers",
-    author: "Ansgar Koreng", license: "CC BY 3.0 DE", licenseUrl: "https://creativecommons.org/licenses/by/3.0/de/",
-    page: "https://commons.wikimedia.org/wiki/File:Gartlh%C3%BCtte_und_Vajolett%C3%BCrme.jpg",
-    pos: "center 35%"
-  },
-  putia: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Peitlerkofel%2C_2875_m.jpg/1280px-Peitlerkofel%2C_2875_m.jpg" + Q,
-    alt: "Sass de Putia (Peitlerkofel), 2,875 m", place: "Sass de Putia, 2,875 m",
-    author: "2015 Michael 2015", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
-    page: "https://commons.wikimedia.org/wiki/File:Peitlerkofel,_2875_m.jpg"
-  }
+  averau: { file: "Averau from Fedare at Passo Giau, Belluno, Veneto, Italy, 2025 October.jpg", alt: "Monte Averau with the hut at its foot, from Passo Giau", place: "Monte Averau from Passo Giau, our hut sits at its foot", author: "Ximonic (Simo Räsänen)", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  cinqueSunset: { file: "5torri illuminate dal rifugio Nuvolau.jpg", alt: "Sunset over the Cinque Torri and Tofana, seen from Rifugio Nuvolau", place: "Sunset from Rifugio Nuvolau over the Cinque Torri", author: "Madame74", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  averauHut: { file: "Rifugio Averau 2.jpg", alt: "Rifugio Averau below the Averau rock face", place: "Rifugio Averau, our hut night", author: "kallerna", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  nuvolauHut: { file: "Rifugio Nuvolau Dolomiti.JPG", alt: "Rifugio Nuvolau on the summit of Monte Nuvolau", place: "Rifugio Nuvolau on its summit, 2,574 m", author: "gogolander", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  nuvolauView: { file: "View from Rifugio Nuvolau.jpg", alt: "Dolomite peaks seen from Rifugio Nuvolau", place: "The view from Nuvolau", author: "jokin.lacalle", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
+  gusela: { file: "Ra Gusela, view from Passo Giau.jpg", alt: "Ra Gusela rising above the meadows of Passo Giau", place: "Ra Gusela from Passo Giau, start of Friday", author: "Marco Ober", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  gartlSunrise: { file: "Mattina in montagna.jpg", alt: "Gartlhütte next to the Vajolet Towers in morning light", place: "Gartlhütte and the Vajolet Towers, our first hut night", author: "Anna Marchenkova", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  santnerClouds: { file: "Croda Di Re Laurino e Rifugio Passo Santner.jpg", alt: "Santner Pass above a sea of clouds", place: "Santner Pass above the clouds", author: "Anna Marchenkova", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  santnerHut: { file: "Rifugio Passo Santner 01.jpg", alt: "The new Santner Pass hut", place: "Rifugio Passo Santner, top of the ferrata", author: "Syrio", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  gartlTowers: { file: "140625 Gartlhütte mit Vajolettürmen.jpg", alt: "The Gartl basin and the Vajolet Towers", place: "The Gartl basin under the Vajolet Towers", author: "Ansgar Koreng", license: "CC BY 3.0 DE", licenseUrl: "https://creativecommons.org/licenses/by/3.0/de/" },
+  tierser: { file: "140626 Tierser Alpl Rosszähne.jpg", alt: "The Rosszähne ridge at Tierser Alpl", place: "Rosszähne ridge at Tierser Alpl, Saturday", author: "Ansgar Koreng", license: "CC BY 3.0 DE", licenseUrl: "https://creativecommons.org/licenses/by/3.0/de/" },
+  schlernSunset: { file: "Tramonto al rifugio Bolzano (cropped).jpg", alt: "Schlernhaus with the Rosengarten glowing at sunset", place: "Schlernhaus at sunset, our second hut night", author: "Anna Marchenkova", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  odleGeisleralm: { file: "Gruppo delle Odle dalla malga Geisleralm.jpg", alt: "The Geisler peaks from Geisleralm", place: "The Geisler peaks from Geisleralm", author: "Llorenzi", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  schlueter: { file: "Schlüterhütte 01.jpg", alt: "Schlüterhütte on its grassy saddle", place: "Schlüterhütte, our hut for two nights", author: "Clemens Stockner", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  putia: { file: "Peitlerkofel, 2875 m.jpg", alt: "Sass de Putia (Peitlerkofel), 2,875 m", place: "Sass de Putia, 2,875 m, Saturday's summit", author: "2015 Michael 2015", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  odleHut: { file: "Rifugio delle odle.jpg", alt: "Geisleralm hut below the Geisler peaks", place: "Geisleralm below the Geisler, on the Munkel trail", author: "Simonbed80", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  geisleralm: { src: "img/geisleralm.jpg", alt: "Geisleralm hut in front of the Geisler peaks", place: "Geisleralm and the Geisler peaks, Val di Funes", author: "", license: "", licenseUrl: "", page: "" }
 };
+for (const p of Object.values(PHOTOS)) { if (p.file) { p.src = FP(p.file); p.page = PAGE(p.file); } }
 
-const UNSPLASH = "https://unsplash.com/license";
-const U = "?w=1280&q=75&auto=format&fit=crop";
-Object.assign(PHOTOS, {
-  aerial: {
-    src: "https://images.unsplash.com/photo-1593504414366-d8c7dbf67c04" + U,
-    alt: "Aerial view over Passo Giau with Rifugio Nuvolau on top of the peak", place: "Rifugio Nuvolau on its summit, from the air over Passo Giau",
-    author: "Riccardo Trimeloni", license: "Unsplash License", licenseUrl: UNSPLASH,
-    page: "https://unsplash.com/photos/brown-rocky-mountain-under-blue-sky-during-daytime-IHz8bFPvZ7o"
-  },
-  lagazuoi: {
-    src: "https://images.unsplash.com/photo-1533808955611-3c304a87a591" + U,
-    alt: "Rock peaks seen from Rifugio Lagazuoi", place: "View from Rifugio Lagazuoi",
-    author: "boris misevic", license: "Unsplash License", licenseUrl: UNSPLASH,
-    page: "https://unsplash.com/photos/brown-rocky-mountains-under-white-clouds-XQhJ_qgg424"
-  },
-  santnerHut: {
-    src: "https://images.unsplash.com/photo-1708819250852-42136cf310d0" + U,
-    alt: "The wooden Santner Pass hut against the sky", place: "Rifugio Passo Santner, our lunch stop",
-    author: "Kirsten Frank", license: "Unsplash License", licenseUrl: UNSPLASH,
-    page: "https://unsplash.com/photos/a-view-of-a-wooden-structure-with-a-sky-background-tADJGLctQ_o"
-  },
-  vajoletHut: {
-    src: "https://images.unsplash.com/photo-1633964939202-bc46ac0d1c3f" + U,
-    alt: "Old wooden hut below the Vajolet Towers", place: "Old hut below the Vajolet Towers",
-    author: "Claudio Carrozzo", license: "Unsplash License", licenseUrl: UNSPLASH,
-    page: "https://unsplash.com/photos/NsWpPKKVffA"
-  },
-  geisler: {
-    src: "https://images.unsplash.com/photo-1688061838828-4799b31dc4b2" + U,
-    alt: "The Geisler peaks above Worndleloch Alm in Val di Funes", place: "The Geisler peaks above the Villnöss alms (Munkel trail area)",
-    author: "Marek Piwnicki", license: "Unsplash License", licenseUrl: UNSPLASH,
-    page: "https://unsplash.com/photos/a-mountain-covered-in-snow-with-trees-in-the-foreground-c79dP9Aq8qA"
-  },
-  ranui: {
-    src: "https://images.unsplash.com/photo-1604766664165-668315c14b76" + U,
-    alt: "St. Johann in Ranui with the Geisler peaks behind", place: "St. Johann in Ranui and the Geisler, Val di Funes",
-    author: "Daniel Seßler", license: "Unsplash License", licenseUrl: UNSPLASH,
-    page: "https://unsplash.com/photos/green-grass-field-near-mountain-under-blue-sky-during-daytime-wOjW_PVsiAE"
-  },
-  putiaWurz: {
-    src: "https://images.unsplash.com/photo-1561134897-9aae2039363a" + U,
-    alt: "Sass de Putia seen from Würzjoch", place: "Sass de Putia from Würzjoch",
-    author: "Felix Bacher", license: "Unsplash License", licenseUrl: UNSPLASH,
-    page: "https://unsplash.com/photos/trees-near-mountain-Q2ThLp_cUYA"
-  }
-});
-
-const HERO = "cinque";
+const HERO = "averau";
 
 function tiktok(q) { return "https://www.tiktok.com/search?q=" + encodeURIComponent(q); }
 function insta(account) { return "https://www.instagram.com/" + account + "/reels/"; }
@@ -461,7 +408,7 @@ const OPTIONS = [
     tagline: "Most variety: WWI history, easy ferratas, Tre Cime",
     sub: "Cortina · Thu–Sun · van or train + bus",
     blurb: "WWI towers and trenches, two short easy ferratas, a night at Rifugio Averau with sunset on Nuvolau, the Lagazuoi tunnels, and Tre Cime on the way home.",
-    photos: ["aerial", "nuvolau", "gusela", "nuvolauTrail", "lagazuoi"],
+    photos: ["cinqueSunset", "averauHut", "nuvolauHut", "gusela", "nuvolauView"],
     topPeak: 2778,
     peaks: [
       { elev: 2778, name: "Piccolo Lagazuoi", how: "cable car up, walk down the WWI tunnels" },
@@ -496,7 +443,7 @@ const OPTIONS = [
     tagline: "Most adventurous: hut to hut, no car needed",
     sub: "Bolzano area · Thu–Sun · train + bus",
     blurb: "A proper hut-to-hut trip with no car. Up the Santner ferrata to the Vajolet Towers, across two high passes, and sunset from the Schlern summit cross.",
-    photos: ["vajolet", "santnerHut", "gartl", "vajoletHut"],
+    photos: ["gartlSunrise", "santnerClouds", "santnerHut", "gartlTowers", "tierser", "schlernSunset"],
     topPeak: 2734,
     peaks: [
       { elev: 2734, name: "Santner Pass", how: "via ferrata B/C, hut at the top" },
@@ -531,7 +478,7 @@ const OPTIONS = [
     tagline: "Easiest: best by train, easiest hut to book",
     sub: "Brixen area · Thu–Sun · train + bus (or van)",
     blurb: "The gentlest and easiest to book. Geisler north faces on the Adolf Munkel trail, two nights in the same big hut, and the 2,875 m Sass de Putia with day packs.",
-    photos: ["geisler", "ranui", "putiaWurz", "putia"],
+    photos: ["geisleralm", "odleGeisleralm", "schlueter", "putia", "odleHut"],
     topPeak: 2875,
     peaks: [
       { elev: 2875, name: "Sass de Putia", how: "last 100–150 m partly cabled (I/A)", cross: true },
@@ -565,7 +512,7 @@ const OPTIONS = [
     tagline: "Best of both: longest trip, van only",
     sub: "Wed–Sun · van only",
     blurb: "The best of C and A in five days. Most hiking and the most driving, all of it on our one driver.",
-    photos: ["geisler", "putiaWurz", "aerial", "cinque"],
+    photos: ["geisleralm", "putia", "averauHut", "cinqueSunset"],
     topPeak: 2875,
     peaks: [
       { elev: 2875, name: "Sass de Putia", how: "from Würzjoch, top part cabled (I/A)", cross: true },
@@ -665,14 +612,15 @@ function imgEl(key, eager) {
 }
 
 function creditLink(p) {
-  const a = el("a", { href: p.page, target: "_blank", rel: "noopener" }, "Photo: " + p.author + ", " + p.license);
-  return a;
+  if (!p.page) return document.createTextNode("");
+  return el("a", { href: p.page, target: "_blank", rel: "noopener" }, "Photo: " + p.author + ", " + p.license);
 }
 
 function renderHero() {
   const p = PHOTOS[HERO];
   const img = document.getElementById("heroImg");
   img.src = p.src;
+  img.alt = p.alt;
   img.addEventListener("error", () => { img.style.display = "none"; });
   const c = document.getElementById("heroCredit");
   c.href = p.page;
@@ -683,7 +631,7 @@ function renderGlance() {
   const wrap = document.getElementById("glance");
   for (const o of OPTIONS) {
     const t = totals(o);
-    const a = el("a", { class: "gcard", href: "#opt-" + o.id });
+    const a = el("a", { class: "gcard c-" + o.id, href: "#opt-" + o.id });
     const head = el("div", { class: "head" });
     head.append(el("span", { class: "letter" }, o.id), el("span", { class: "name" }, o.short));
     const nums = el("div", { class: "nums" });
@@ -698,24 +646,52 @@ function renderGlance() {
   }
 }
 
+function buildGallery(o) {
+  const wrap = el("div", { class: "gwrap" });
+  const gal = el("div", { class: "gallery", tabindex: "0", "aria-label": "Photos for option " + o.id });
+  o.photos.forEach(key => {
+    const p = PHOTOS[key];
+    const fig = el("figure");
+    fig.append(imgEl(key, false));
+    const cap = el("figcaption");
+    cap.append(document.createTextNode(p.place + (p.page ? " · " : "")), creditLink(p));
+    fig.append(cap);
+    gal.append(fig);
+  });
+  wrap.append(gal);
+  if (o.photos.length < 2) return wrap;
+  const prev = el("button", { type: "button", class: "gnav prev", "aria-label": "Previous photo" }, "‹");
+  const next = el("button", { type: "button", class: "gnav next", "aria-label": "Next photo" }, "›");
+  const dots = el("div", { class: "gdots" });
+  o.photos.forEach((_, i) => {
+    const d = el("button", { type: "button", "aria-label": "Photo " + (i + 1) });
+    d.addEventListener("click", () => gal.scrollTo({ left: i * gal.clientWidth, behavior: "smooth" }));
+    dots.append(d);
+  });
+  const go = dir => gal.scrollBy({ left: dir * gal.clientWidth, behavior: "smooth" });
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  gal.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } if (e.key === "ArrowRight") { e.preventDefault(); go(1); } });
+  const update = () => {
+    const i = Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth));
+    [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
+    prev.disabled = i <= 0;
+    next.disabled = i >= o.photos.length - 1;
+  };
+  gal.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener("resize", update);
+  update();
+  wrap.append(prev, next, dots);
+  return wrap;
+}
+
 function renderOptions() {
   const wrap = document.getElementById("optWrap");
   for (const o of OPTIONS) {
     const t = totals(o);
-    const sec = el("article", { class: "opt", id: "opt-" + o.id });
+    const sec = el("article", { class: "opt c-" + o.id, id: "opt-" + o.id });
 
-    const gal = el("div", { class: "gallery" });
-    o.photos.forEach((key, i) => {
-      const p = PHOTOS[key];
-      const fig = el("figure");
-      fig.append(imgEl(key, false));
-      const cap = el("figcaption");
-      cap.append(document.createTextNode(p.place + " · "), creditLink(p));
-      fig.append(cap);
-      if (o.photos.length > 1) fig.append(el("span", { class: "count" }, (i + 1) + "/" + o.photos.length + (i === 0 ? " · swipe" : "")));
-      gal.append(fig);
-    });
-    sec.append(gal);
+    sec.append(buildGallery(o));
 
     const body = el("div", { class: "opt-body" });
     const head = el("div", { class: "opt-head" });
@@ -805,7 +781,7 @@ function renderOptions() {
 
 function optTags(opts) {
   const span = el("span");
-  for (const id of opts) span.append(el("span", { class: "tag" }, id), document.createTextNode(" "));
+  for (const id of opts) span.append(el("span", { class: "tag c-" + id }, id), document.createTextNode(" "));
   if (!opts.length) span.append(el("span", { class: "tag grey" }, "not used"));
   return span;
 }
@@ -850,6 +826,7 @@ function renderLists() {
   const cr = document.getElementById("credits");
   for (const key of Object.keys(PHOTOS)) {
     const p = PHOTOS[key];
+    if (!p.page) continue;
     const li = el("li");
     li.append(el("a", { href: p.page, target: "_blank", rel: "noopener" }, p.place), document.createTextNode(" by " + p.author + ", "), el("a", { href: p.licenseUrl, target: "_blank", rel: "noopener" }, p.license));
     cr.append(li);
@@ -859,7 +836,7 @@ function renderLists() {
 function renderForm() {
   const rows = document.getElementById("voteRows");
   for (const o of OPTIONS) {
-    const row = el("div", { class: "vote-row" });
+    const row = el("div", { class: "vote-row c-" + o.id });
     const nm = el("div", { class: "vname" });
     nm.append(el("span", { class: "letter" }, o.id), document.createTextNode(o.name));
     row.append(nm);
