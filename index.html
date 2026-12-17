@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dolomites 2027 · Pick the trip</title>
 <meta name="description" content="Four Dolomites trip options for July 2027. Compare routes, peaks and huts, then vote.">
-<meta name="theme-color" content="#1d232a">
+<meta name="theme-color" content="#2f6b52">
 <meta property="og:title" content="Dolomites 2027 · Pick the trip">
 <meta property="og:description" content="Four options, one hut night or more, a summit with a cross. Vote in 2 minutes.">
 <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cinque_torri_giussani.jpg/1280px-Cinque_torri_giussani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail">
@@ -16,13 +16,14 @@
     --ink: #1d232a;
     --muted: #5d6570;
     --line: #e2dbd0;
-    --accent: #c4553b;
+    --accent: #2f6b52;
     --accent-ink: #ffffff;
-    --accent-soft: #f7e3dc;
-    --ok: #2f7d4f;
+    --accent-soft: #e0eee6;
+    --ok: #2f8a55;
     --maybe: #b7791f;
     --no: #8d949c;
     --bar: #d9cfc1;
+    --err: #b4442f;
     --radius: 16px;
     --nav-h: 48px;
   }
@@ -33,13 +34,14 @@
       --ink: #eceff2;
       --muted: #a1a8b0;
       --line: #2c3138;
-      --accent: #e57a5f;
-      --accent-ink: #1a0f0c;
-      --accent-soft: #3a2520;
+      --accent: #7cc49d;
+      --accent-ink: #0e1a14;
+      --accent-soft: #1d3328;
       --ok: #5bbd85;
       --maybe: #e0ad55;
       --no: #6b727a;
       --bar: #3a3f46;
+      --err: #e8846c;
     }
   }
   * { box-sizing: border-box; }
@@ -109,6 +111,8 @@
   .opt-head .letter { width: 36px; height: 36px; font-size: 18px; }
   .opt-head h2 { font-size: 21px; }
   .opt-head .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .tagline { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; margin-bottom: 6px; }
+  .gtag { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
   .blurb { margin-top: 10px; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 4px; }
   .stat { background: var(--bg); border-radius: 12px; padding: 8px 6px; text-align: center; }
@@ -138,6 +142,10 @@
   .sleep { font-size: 13px; color: var(--muted); }
   .sleep b { color: var(--ink); font-weight: 600; }
   .alt { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .noferrata { margin-top: 14px; background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .noferrata b { display: block; margin-bottom: 4px; }
+  .noferrata p { margin: 0; }
+  .row .main small.walk { color: var(--ok); }
 
   dl.facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
   dl.facts dt { color: var(--muted); }
@@ -169,6 +177,7 @@
   form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
   fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
   legend { font-weight: 700; margin-bottom: 8px; padding: 0; font-size: 17px; }
+  .opt-tag { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg); border-radius: 999px; padding: 2px 8px; margin-left: 4px; vertical-align: 2px; }
   .hint { color: var(--muted); font-size: 14px; margin: -2px 0 10px; }
   label.field { display: block; font-weight: 700; margin-bottom: 6px; font-size: 17px; }
   input[type=text], textarea { width: 100%; font: inherit; font-size: 16px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
@@ -200,7 +209,7 @@
   #submitBtn { width: 100%; font-size: 17px; }
   .status { margin-top: 12px; font-size: 15px; }
   .status.ok { color: var(--ok); font-weight: 600; }
-  .status.err { color: var(--accent); font-weight: 600; }
+  .status.err { color: var(--err); font-weight: 600; }
   .private { display: flex; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
 
   .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .25s ease; }
@@ -219,12 +228,12 @@
   <img id="heroImg" alt="The Cinque Torri rock towers in the Ampezzo Dolomites" fetchpriority="high">
   <a class="credit" id="heroCredit" target="_blank" rel="noopener"></a>
   <div class="wrap">
-    <div class="eyebrow">Dolomites 2027 · 8 of us</div>
+    <div class="eyebrow">Dolomites 2027 · with friends</div>
     <h1>Which trip, and when?</h1>
     <p>Thu–Sun from Munich, at least one night in a mountain hut, and a summit with a cross. Four options below. Have a look, then vote.</p>
     <div class="pill-row">
       <span class="pill">Thu–Sun (D is Wed–Sun)</span>
-      <span class="pill">Huts with beds for 8</span>
+      <span class="pill">Huts that fit the whole group</span>
       <span class="pill">~€360–955 p.p.</span>
     </div>
     <div class="counter" aria-live="polite">
@@ -245,7 +254,6 @@
     <a href="#peaks">Peaks</a>
     <a href="#huts">Huts</a>
     <a href="#ferratas">Ferratas</a>
-    <a href="#travel">Travel</a>
     <a href="#vote" class="vote">Vote</a>
   </div>
 </nav>
@@ -272,8 +280,8 @@
 
 <section class="section" id="huts">
   <div class="wrap">
-    <h2>Huts: can 8 of us get beds?</h2>
-    <p class="intro">The options only use huts where 8 beds on one night is realistic if we book when booking opens (usually winter or early spring).</p>
+    <h2>Huts: can we all get beds?</h2>
+    <p class="intro">We're about 8 now, maybe more if others join. Every option uses huts where a group our size can realistically get beds on the same night, if we book when booking opens (usually winter or early spring). The big huts still work at 12 or more.</p>
     <div class="rows" id="hutRows"></div>
   </div>
 </section>
@@ -281,19 +289,8 @@
 <section class="section" id="ferratas">
   <div class="wrap">
     <h2>Via ferratas</h2>
-    <p class="intro">Grades go A (easy) to E (extreme). Anything on a ferrata needs a harness, ferrata set and helmet. Sports shops in Cortina and Bolzano rent sets.</p>
+    <p class="intro">All optional: each one has a walking route around it, and the group meets up again at the hut or the next stop. Grades go A (easy) to E (extreme). On a ferrata you need a harness, ferrata set and helmet; sports shops in Cortina and Bolzano rent sets.</p>
     <div class="rows" id="ferrataRows"></div>
-  </div>
-</section>
-
-<section class="section" id="travel">
-  <div class="wrap">
-    <h2>Getting there</h2>
-    <div class="note">
-      <p><b>Only one of us has a licence.</b> A van means that person drives about 9 hours over the trip, plus mountain passes. A, B and C work fully by train and bus, so nobody has to.</p>
-      <p><b>Van:</b> a 9-seater (Sixt, Europcar and similar) is about €140–180 a day in Munich. Tolls about €50 return, fuel about €150 for A.</p>
-      <p><b>Train:</b> Munich → Bolzano or Brixen about 4 h. For A, train to Toblach, then bus 445 to Cortina.</p>
-    </div>
   </div>
 </section>
 
@@ -319,18 +316,9 @@
       </fieldset>
 
       <fieldset>
-        <legend>Via ferrata comfort</legend>
+        <legend>Via ferratas <span class="opt-tag">optional</span></legend>
+        <p class="hint">Every option has a walking route around the ferratas, so nobody has to do them. Tell us if you'd like to.</p>
         <div class="radios" id="r-ferrata"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Getting there</legend>
-        <div class="radios" id="r-transport"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Hut night</legend>
-        <div class="radios" id="r-sleep"></div>
       </fieldset>
 
       <fieldset>
@@ -340,7 +328,7 @@
 
       <fieldset>
         <label class="field" for="notes">Anything else?</label>
-        <p class="hint">Other dates, wishes, worries.</p>
+        <p class="hint">Other dates, wishes, worries, or someone you'd like to bring along.</p>
         <textarea id="notes" name="notes" maxlength="500"></textarea>
       </fieldset>
 
@@ -405,12 +393,6 @@ const PHOTOS = {
     page: "https://commons.wikimedia.org/wiki/File:Gartlh%C3%BCtte_und_Vajolett%C3%BCrme.jpg",
     pos: "center 35%"
   },
-  funes: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/La_chiesa_di_S._Maddalena_e_le_Odle_sullo_sfondo.jpg/1280px-La_chiesa_di_S._Maddalena_e_le_Odle_sullo_sfondo.jpg" + Q,
-    alt: "St. Magdalena church in Val di Funes with the Geisler peaks behind", place: "St. Magdalena and the Geisler peaks, Val di Funes",
-    author: "Gigitreosei56", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
-    page: "https://commons.wikimedia.org/wiki/File:La_chiesa_di_S._Maddalena_e_le_Odle_sullo_sfondo.jpg"
-  },
   putia: {
     src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Peitlerkofel%2C_2875_m.jpg/1280px-Peitlerkofel%2C_2875_m.jpg" + Q,
     alt: "Sass de Putia (Peitlerkofel), 2,875 m", place: "Sass de Putia, 2,875 m",
@@ -419,20 +401,67 @@ const PHOTOS = {
   }
 };
 
+const UNSPLASH = "https://unsplash.com/license";
+const U = "?w=1280&q=75&auto=format&fit=crop";
+Object.assign(PHOTOS, {
+  aerial: {
+    src: "https://images.unsplash.com/photo-1593504414366-d8c7dbf67c04" + U,
+    alt: "Aerial view over Passo Giau with Rifugio Nuvolau on top of the peak", place: "Rifugio Nuvolau on its summit, from the air over Passo Giau",
+    author: "Riccardo Trimeloni", license: "Unsplash License", licenseUrl: UNSPLASH,
+    page: "https://unsplash.com/photos/brown-rocky-mountain-under-blue-sky-during-daytime-IHz8bFPvZ7o"
+  },
+  lagazuoi: {
+    src: "https://images.unsplash.com/photo-1533808955611-3c304a87a591" + U,
+    alt: "Rock peaks seen from Rifugio Lagazuoi", place: "View from Rifugio Lagazuoi",
+    author: "boris misevic", license: "Unsplash License", licenseUrl: UNSPLASH,
+    page: "https://unsplash.com/photos/brown-rocky-mountains-under-white-clouds-XQhJ_qgg424"
+  },
+  santnerHut: {
+    src: "https://images.unsplash.com/photo-1708819250852-42136cf310d0" + U,
+    alt: "The wooden Santner Pass hut against the sky", place: "Rifugio Passo Santner, our lunch stop",
+    author: "Kirsten Frank", license: "Unsplash License", licenseUrl: UNSPLASH,
+    page: "https://unsplash.com/photos/a-view-of-a-wooden-structure-with-a-sky-background-tADJGLctQ_o"
+  },
+  vajoletHut: {
+    src: "https://images.unsplash.com/photo-1633964939202-bc46ac0d1c3f" + U,
+    alt: "Old wooden hut below the Vajolet Towers", place: "Old hut below the Vajolet Towers",
+    author: "Claudio Carrozzo", license: "Unsplash License", licenseUrl: UNSPLASH,
+    page: "https://unsplash.com/photos/NsWpPKKVffA"
+  },
+  geisler: {
+    src: "https://images.unsplash.com/photo-1688061838828-4799b31dc4b2" + U,
+    alt: "The Geisler peaks above Worndleloch Alm in Val di Funes", place: "The Geisler peaks above the Villnöss alms (Munkel trail area)",
+    author: "Marek Piwnicki", license: "Unsplash License", licenseUrl: UNSPLASH,
+    page: "https://unsplash.com/photos/a-mountain-covered-in-snow-with-trees-in-the-foreground-c79dP9Aq8qA"
+  },
+  ranui: {
+    src: "https://images.unsplash.com/photo-1604766664165-668315c14b76" + U,
+    alt: "St. Johann in Ranui with the Geisler peaks behind", place: "St. Johann in Ranui and the Geisler, Val di Funes",
+    author: "Daniel Seßler", license: "Unsplash License", licenseUrl: UNSPLASH,
+    page: "https://unsplash.com/photos/green-grass-field-near-mountain-under-blue-sky-during-daytime-wOjW_PVsiAE"
+  },
+  putiaWurz: {
+    src: "https://images.unsplash.com/photo-1561134897-9aae2039363a" + U,
+    alt: "Sass de Putia seen from Würzjoch", place: "Sass de Putia from Würzjoch",
+    author: "Felix Bacher", license: "Unsplash License", licenseUrl: UNSPLASH,
+    page: "https://unsplash.com/photos/trees-near-mountain-Q2ThLp_cUYA"
+  }
+});
+
 const HERO = "cinque";
 
 function tiktok(q) { return "https://www.tiktok.com/search?q=" + encodeURIComponent(q); }
-function youtube(q) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); }
-function insta(tag) { return "https://www.instagram.com/explore/tags/" + tag + "/"; }
+function insta(account) { return "https://www.instagram.com/" + account + "/reels/"; }
 
 const OPTIONS = [
   {
     id: "A",
     name: "Cinque Torri, Nuvolau & Averau",
     short: "Cinque Torri & Averau",
+    tagline: "Most variety: WWI history, easy ferratas, Tre Cime",
     sub: "Cortina · Thu–Sun · van or train + bus",
     blurb: "WWI towers and trenches, two short easy ferratas, a night at Rifugio Averau with sunset on Nuvolau, the Lagazuoi tunnels, and Tre Cime on the way home.",
-    photos: ["nuvolau", "gusela", "nuvolauTrail"],
+    photos: ["aerial", "nuvolau", "gusela", "nuvolauTrail", "lagazuoi"],
     topPeak: 2778,
     peaks: [
       { elev: 2778, name: "Piccolo Lagazuoi", how: "cable car up, walk down the WWI tunnels" },
@@ -447,27 +476,27 @@ const OPTIONS = [
       { d: "Sun", t: "Tre Cime loop", r: "The classic loop around the Drei Zinnen, then drive or train home.", km: 10, up: 340, down: 340, time: "3.5 h", sleep: "Home" }
     ],
     facts: [
-      ["Ferrata", "Ra Gusela and Averau, both short and easy (A/B)"],
+      ["Ferrata", "Optional. Ra Gusela and Averau, both short and easy (A/B)"],
       ["Hut", "Rifugio Averau, 41 beds. Book early"],
-      ["Getting there", "Van, or train to Toblach + bus 445"],
+      ["Getting there", "Van (9 seats), or train to Toblach + bus 445"],
       ["Cost p.p.", "€520–800 by van · €510–860 by train"],
       ["Best dates", "Thu 8–11 Jul or Thu 2–5 Sep 2027"],
       ["Avoid", "1–4 Jul (Maratona dles Dolomites closes the passes)"]
     ],
+    noFerrata: "Skip Ra Gusela: from Passo Giau take path 452, an easy path and dirt road, to Rifugio Averau, then path 439 up the wide ridge to Nuvolau. Monte Averau's summit is only reachable by the ferrata, so walkers wait on the hut terrace while the others nip up.",
     reels: [
       ["TikTok: Rifugio Nuvolau", tiktok("rifugio nuvolau")],
-      ["TikTok: Cinque Torri", tiktok("cinque torri dolomites")],
-      ["YouTube: Averau ferrata", youtube("via ferrata averau")],
-      ["Instagram #cinquetorri", insta("cinquetorri")]
+      ["Instagram: @rifugio.nuvolau reels", insta("rifugio.nuvolau")]
     ]
   },
   {
     id: "B",
     name: "Rosengarten → Santner Pass → Schlern",
     short: "Rosengarten & Schlern",
+    tagline: "Most adventurous: hut to hut, no car needed",
     sub: "Bolzano area · Thu–Sun · train + bus",
     blurb: "A proper hut-to-hut trip with no car. Up the Santner ferrata to the Vajolet Towers, across two high passes, and sunset from the Schlern summit cross.",
-    photos: ["vajolet", "gartl"],
+    photos: ["vajolet", "santnerHut", "gartl", "vajoletHut"],
     topPeak: 2734,
     peaks: [
       { elev: 2734, name: "Santner Pass", how: "via ferrata B/C, hut at the top" },
@@ -482,27 +511,27 @@ const OPTIONS = [
       { d: "Sun", t: "Down over Alpe di Siusi", r: "Schlernhaus → Compatsch → gondola → bus 170 → train home.", km: 9.2, up: 210, down: 830, time: "3 h", sleep: "Home" }
     ],
     facts: [
-      ["Ferrata", "Santner Pass, B/C. Exposed in places; there's a walk-around"],
+      ["Ferrata", "Optional. Santner Pass, B/C, exposed in places"],
       ["Huts", "Gartlhütte (45 dorm places) + Schlernhaus (120)"],
       ["Getting there", "Train + bus, no car needed"],
       ["Cost p.p.", "€410–700"],
       ["Best dates", "Thu 22–25 Jul or Thu 26–29 Aug 2027"],
       ["Note", "Two hut nights in a row, so pack light"]
     ],
+    noFerrata: "From Kölner Hütte take path 550 over the Tschagerjoch (2,630 m, steep scree), down path 541 to the Vajolet huts, then up the partly cabled path to Gartlhütte. Both groups meet at Gartlhütte, and the Santner Pass hut is only about 15 minutes above it, so the walkers still get the view.",
     reels: [
-      ["TikTok: Santner Pass", tiktok("santner pass via ferrata")],
-      ["TikTok: Vajolet Towers", tiktok("vajolet towers")],
-      ["YouTube: Santner ferrata", youtube("santnerpass klettersteig")],
-      ["TikTok: Schlern / Sciliar", tiktok("schlernhaus sciliar")]
+      ["TikTok: Kölner Hütte → Santner Pass", "https://www.tiktok.com/@vivchowvals/video/7551186242587675926"],
+      ["Instagram: @santnerpass reels", insta("santnerpass")]
     ]
   },
   {
     id: "C",
     name: "Val di Funes & Sass de Putia",
     short: "Val di Funes & Putia",
+    tagline: "Easiest: best by train, easiest hut to book",
     sub: "Brixen area · Thu–Sun · train + bus (or van)",
     blurb: "The gentlest and easiest to book. Geisler north faces on the Adolf Munkel trail, two nights in the same big hut, and the 2,875 m Sass de Putia with day packs.",
-    photos: ["funes", "putia"],
+    photos: ["geisler", "ranui", "putiaWurz", "putia"],
     topPeak: 2875,
     peaks: [
       { elev: 2875, name: "Sass de Putia", how: "last 100–150 m partly cabled (I/A)", cross: true },
@@ -515,27 +544,28 @@ const OPTIONS = [
       { d: "Sun", t: "Down + home", r: "Hut → Zanser Alm, bus and train home.", km: 4.5, up: 0, down: 620, time: "1.5 h", sleep: "Home" }
     ],
     facts: [
-      ["Ferrata", "Just the top of Sass de Putia, very short and easy"],
+      ["Ferrata", "Optional. Just the top of Sass de Putia, short and easy"],
       ["Hut", "Schlüterhütte, 85 places, 2 nights. Easiest to book"],
       ["Getting there", "Train + bus, or van"],
       ["Cost p.p.", "€360–610 by train · €370–550 by van"],
       ["Best dates", "Thu 24–27 Jun or Thu 8–11 Jul 2027"],
       ["Note", "Most elevation gain of A–C, but no exposed ferrata"]
     ],
+    noFerrata: "Walk with everyone up to where the cables start below the summit and turn back there, or walk the loop around Sass de Putia via the Peitlerscharte (2,357 m) instead. No cables on either.",
     reels: [
       ["TikTok: Sass de Putia", tiktok("sass de putia")],
-      ["TikTok: Val di Funes", tiktok("val di funes hike")],
-      ["YouTube: Adolf Munkel Weg", youtube("adolf munkel weg")],
-      ["Instagram #valdifunes", insta("valdifunes")]
+      ["Instagram: @geisleralm reels", insta("geisleralm")],
+      ["Instagram: @schlueterhuette_rifugiogenova", insta("schlueterhuette_rifugiogenova")]
     ]
   },
   {
     id: "D",
     name: "Combo: Val di Funes + Cinque Torri",
     short: "Combo Funes + Cortina",
+    tagline: "Best of both: longest trip, van only",
     sub: "Wed–Sun · van only",
     blurb: "The best of C and A in five days. Most hiking and the most driving, all of it on our one driver.",
-    photos: ["funes", "cinque"],
+    photos: ["geisler", "putiaWurz", "aerial", "cinque"],
     topPeak: 2875,
     peaks: [
       { elev: 2875, name: "Sass de Putia", how: "from Würzjoch, top part cabled (I/A)", cross: true },
@@ -550,17 +580,17 @@ const OPTIONS = [
       { d: "Sun", t: "Tre Cime loop", r: "The classic loop around the Drei Zinnen, then drive home.", km: 10, up: 340, down: 340, time: "3.5 h", sleep: "Home" }
     ],
     facts: [
-      ["Ferrata", "Averau (A/B) + top of Sass de Putia (I/A)"],
+      ["Ferrata", "Optional. Averau (A/B) + top of Sass de Putia (I/A)"],
       ["Hut", "Rifugio Averau, 41 beds"],
-      ["Getting there", "Van only. Hardest on our one driver"],
+      ["Getting there", "Van only (9 seats). Hardest on our one driver"],
       ["Cost p.p.", "€600–955 (needs 3 vacation days)"],
       ["Best dates", "Wed 7 – Sun 11 Jul 2027"],
       ["Avoid", "1–4 Jul (Maratona dles Dolomites)"]
     ],
+    noFerrata: "Same as A and C: path 452 to Averau and 439 to Nuvolau instead of the Averau ferrata, and turn back below the cables on Sass de Putia.",
     reels: [
-      ["TikTok: Sass de Putia", tiktok("sass de putia")],
-      ["TikTok: Rifugio Averau", tiktok("rifugio averau")],
-      ["TikTok: Tre Cime loop", tiktok("tre cime di lavaredo loop")]
+      ["TikTok: Rifugio Nuvolau", tiktok("rifugio nuvolau")],
+      ["Instagram: @geisleralm reels", insta("geisleralm")]
     ]
   }
 ];
@@ -580,20 +610,20 @@ const HIGHPOINTS = [
 ];
 
 const HUTS = [
-  { elev: 2457, name: "Schlernhaus", beds: "120 beds", opts: ["B"], verdict: "Easy for 8", cls: "good" },
-  { elev: 2306, name: "Schlüterhütte", beds: "85 places", opts: ["C"], verdict: "Easy for 8", cls: "good" },
-  { elev: 2752, name: "Rifugio Lagazuoi", beds: "74 beds", opts: ["A"], verdict: "Realistic", cls: "good" },
-  { elev: 2621, name: "Gartlhütte (Rif. Re Alberto)", beds: "45 dorm places", opts: ["B"], verdict: "Realistic, book early", cls: "meh" },
-  { elev: 2413, name: "Rifugio Averau", beds: "41 beds", opts: ["A", "D"], verdict: "Realistic, book early", cls: "meh" },
-  { elev: 2575, name: "Rifugio Nuvolau", beds: "24 beds", opts: [], verdict: "Stretch for 8", cls: "bad" },
+  { elev: 2457, name: "Schlernhaus", beds: "120 beds", opts: ["B"], verdict: "Easy, even 12+", cls: "good" },
+  { elev: 2306, name: "Schlüterhütte", beds: "85 places", opts: ["C"], verdict: "Easy, even 12+", cls: "good" },
+  { elev: 2752, name: "Rifugio Lagazuoi", beds: "74 beds", opts: ["A"], verdict: "Easy, even 10+", cls: "good" },
+  { elev: 2621, name: "Gartlhütte (Rif. Re Alberto)", beds: "45 dorm places", opts: ["B"], verdict: "Fine for 8–10, book early", cls: "meh" },
+  { elev: 2413, name: "Rifugio Averau", beds: "41 beds", opts: ["A", "D"], verdict: "Fine for 8–10, book early", cls: "meh" },
+  { elev: 2575, name: "Rifugio Nuvolau", beds: "24 beds", opts: [], verdict: "Too small for us", cls: "bad" },
   { elev: 2734, name: "Rifugio Passo Santner", beds: "~12 beds", opts: [], verdict: "Lunch stop only", cls: "bad" }
 ];
 
 const FERRATAS = [
-  { grade: "A/B", name: "Ra Gusela", top: "Up towards Nuvolau 2,574 m", what: "Two short cabled bits, more a protected path", opts: ["A"] },
-  { grade: "A/B", name: "Averau", top: "Monte Averau 2,649 m ✝", what: "Short (60–100 m cabled), same way up and down", opts: ["A", "D"] },
-  { grade: "B/C", name: "Santner Pass", top: "Santner Pass 2,734 m", what: "A real ferrata, exposed in places. Walk-around exists", opts: ["B"] },
-  { grade: "I/A", name: "Sass de Putia", top: "Sass de Putia 2,875 m ✝", what: "Last 100–150 m partly cabled, harness recommended", opts: ["C", "D"] }
+  { grade: "A/B", name: "Ra Gusela", top: "Up towards Nuvolau 2,574 m", what: "Two short cabled bits, more a protected path", alt: "Path 452 to Averau, then 439 to Nuvolau", opts: ["A"] },
+  { grade: "A/B", name: "Averau", top: "Monte Averau 2,649 m ✝", what: "Short (60–100 m cabled), same way up and down", alt: "No walking route to the top; wait at the hut", opts: ["A", "D"] },
+  { grade: "B/C", name: "Santner Pass", top: "Santner Pass 2,734 m", what: "A real ferrata, exposed in places", alt: "Over the Tschagerjoch and Vajolet huts to Gartlhütte", opts: ["B"] },
+  { grade: "I/A", name: "Sass de Putia", top: "Sass de Putia 2,875 m ✝", what: "Last 100–150 m partly cabled, harness recommended", alt: "Turn back below the cables, or loop round the mountain", opts: ["C", "D"] }
 ];
 
 const DATES = [
@@ -605,9 +635,7 @@ const DATES = [
 ];
 
 const RADIOS = {
-  ferrata: [["none", "Rather none"], ["easy", "Easy ones (A/B)"], ["bc", "B/C is fine too"]],
-  transport: [["van", "Van (one driver)"], ["train", "Train + bus"], ["either", "Either"]],
-  sleep: [["dorm", "Dorm is fine"], ["room", "I'd pay more for a room"], ["either", "Either"]],
+  ferrata: [["bc", "Yes, all of them"], ["easy", "Only the easy ones"], ["none", "I'll take the walking route"]],
   budget: [["under500", "Under €500"], ["500-700", "€500–700"], ["700plus", "€700+ is OK"]]
 };
 
@@ -665,7 +693,7 @@ function renderGlance() {
     const meta = el("div", { class: "meta" }, "Top: " + top.name + " " + fmt(top.elev) + "\u00a0m");
     const huts = el("div", { class: "meta" }, o.facts.find(f => f[0].startsWith("Hut"))[1].split(".")[0]);
     const cost = el("div", { class: "cost" }, o.facts.find(f => f[0] === "Cost p.p.")[1].split(" · ")[0]);
-    a.append(head, nums, meta, huts, cost);
+    a.append(head, el("div", { class: "gtag" }, o.tagline.split(":")[0]), nums, meta, huts, cost);
     wrap.append(a);
   }
 }
@@ -692,7 +720,7 @@ function renderOptions() {
     const body = el("div", { class: "opt-body" });
     const head = el("div", { class: "opt-head" });
     const ht = el("div");
-    ht.append(el("h2", null, o.name), el("p", { class: "sub" }, o.sub));
+    ht.append(el("span", { class: "tagline" }, o.tagline), el("h2", null, o.name), el("p", { class: "sub" }, o.sub));
     head.append(el("span", { class: "letter" }, o.id), ht);
     body.append(head, el("p", { class: "blurb" }, o.blurb));
 
@@ -750,6 +778,12 @@ function renderOptions() {
     }
     body.append(ol);
 
+    if (o.noFerrata) {
+      const nf = el("div", { class: "noferrata" });
+      nf.append(el("b", null, "Not doing the ferrata?"), el("p", null, o.noFerrata));
+      body.append(nf);
+    }
+
     body.append(el("h3", null, "Good to know"));
     const dl = el("dl", { class: "facts" });
     for (const [k, v] of o.facts) dl.append(el("dt", null, k), el("dd", null, v));
@@ -806,7 +840,7 @@ function renderLists() {
   for (const f of FERRATAS) {
     const row = el("div", { class: "row" });
     const main = el("div", { class: "main" });
-    main.append(el("b", null, f.name), el("small", null, f.top), el("small", null, f.what));
+    main.append(el("b", null, f.name), el("small", null, f.top), el("small", null, f.what), el("small", { class: "walk" }, "Without it: " + f.alt));
     const side = el("div", { class: "side" });
     side.append(optTags(f.opts));
     row.append(el("div", { class: "elev" }, f.grade), main, side);
@@ -909,8 +943,8 @@ async function submit(ev) {
     votes,
     dates: [...form.querySelectorAll('input[name="dates"]:checked')].map(i => i.value),
     ferrata: pickOf("ferrata"),
-    transport: pickOf("transport"),
-    sleep: pickOf("sleep"),
+    transport: "",
+    sleep: "",
     budget: pickOf("budget"),
     notes: form.elements.notes.value.trim()
   };
