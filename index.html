@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dolomites 2027 · Pick the trip</title>
+<meta name="description" content="Four Dolomites trip options for July 2027. Compare routes, peaks and huts, then vote.">
+<meta name="theme-color" content="#1d232a">
+<meta property="og:title" content="Dolomites 2027 · Pick the trip">
+<meta property="og:description" content="Four options, one hut night or more, a summit with a cross. Vote in 2 minutes.">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cinque_torri_giussani.jpg/1280px-Cinque_torri_giussani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail">
+<style>
+  :root {
+    --bg: #f4f0e9;
+    --card: #ffffff;
+    --ink: #1d232a;
+    --muted: #5d6570;
+    --line: #e2dbd0;
+    --accent: #c4553b;
+    --accent-ink: #ffffff;
+    --accent-soft: #f7e3dc;
+    --ok: #2f7d4f;
+    --maybe: #b7791f;
+    --no: #8d949c;
+    --bar: #d9cfc1;
+    --radius: 16px;
+    --nav-h: 48px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #13161a;
+      --card: #1c2025;
+      --ink: #eceff2;
+      --muted: #a1a8b0;
+      --line: #2c3138;
+      --accent: #e57a5f;
+      --accent-ink: #1a0f0c;
+      --accent-soft: #3a2520;
+      --ok: #5bbd85;
+      --maybe: #e0ad55;
+      --no: #6b727a;
+      --bar: #3a3f46;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  a { color: inherit; }
+  h2 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; }
+  h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+  p { margin: 0 0 10px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .section { padding: 36px 0 8px; }
+  .section > .wrap > p.intro { color: var(--muted); margin-bottom: 16px; }
+
+  .hero { position: relative; min-height: min(78svh, 620px); display: flex; align-items: flex-end; color: #fff; background: #3b4650; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.7) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 22px; width: 100%; }
+  .eyebrow { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; opacity: .9; }
+  .hero h1 { font-size: clamp(34px, 9vw, 54px); line-height: 1.02; margin: 6px 0 10px; }
+  .hero p { font-size: 17px; max-width: 520px; opacity: .95; }
+  .hero .credit { position: absolute; right: 8px; top: 8px; z-index: 1; font-size: 11px; opacity: .75; text-decoration: none; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .pill { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+  .counter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 10px 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .counter strong { font-size: 28px; line-height: 1; }
+  .counter .lbl { font-size: 14px; opacity: .9; }
+  .counter .lead { font-size: 14px; flex-basis: 100%; opacity: .95; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 0 20px; cursor: pointer; text-decoration: none; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .hero .btn { margin-top: 14px; }
+
+  nav.top { position: sticky; top: 0; z-index: 20; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav.top .wrap { display: flex; gap: 6px; overflow-x: auto; height: var(--nav-h); align-items: center; scrollbar-width: none; }
+  nav.top .wrap::-webkit-scrollbar { display: none; }
+  nav.top a { flex: 0 0 auto; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+  nav.top a.vote { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (min-width: 680px) { .glance { grid-template-columns: repeat(4, 1fr); } }
+  .gcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+  .gcard .head { display: flex; align-items: center; gap: 8px; }
+  .gcard .name { font-weight: 700; font-size: 14px; line-height: 1.25; }
+  .gcard .nums { font-size: 20px; font-weight: 800; line-height: 1.1; }
+  .gcard .nums small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .gcard .meta { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+  .gcard .cost { font-size: 13px; font-weight: 700; margin-top: auto; }
+  .letter { flex: 0 0 auto; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+
+  .opt { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; }
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #3b4650; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery figure { position: relative; flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 16 / 10; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; font-size: 12px; color: #fff; background: linear-gradient(180deg, transparent, rgba(0,0,0,.65)); }
+  .gallery figcaption a { opacity: .85; }
+  .gallery .count { position: absolute; top: 8px; right: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); padding: 2px 8px; border-radius: 999px; }
+  .img-fallback { background: linear-gradient(135deg, #59646f, #2c343c); }
+  .img-fallback img { visibility: hidden; }
+  .opt-body { padding: 16px; }
+  .opt-head { display: flex; gap: 10px; align-items: flex-start; }
+  .opt-head .letter { width: 36px; height: 36px; font-size: 18px; }
+  .opt-head h2 { font-size: 21px; }
+  .opt-head .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .blurb { margin-top: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 4px; }
+  .stat { background: var(--bg); border-radius: 12px; padding: 8px 6px; text-align: center; }
+  .stat b { display: block; font-size: 18px; line-height: 1.15; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
+
+  .peaklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .peaklist li { display: flex; align-items: baseline; gap: 10px; font-size: 15px; }
+  .peaklist .elev { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 66px; }
+  .peaklist .how { color: var(--muted); font-size: 13px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 1px; }
+  .tag.cross::before { content: "✝ "; }
+  .tag.grey { background: var(--bg); color: var(--muted); }
+
+  ol.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ol.days li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .day-top { display: flex; gap: 8px; align-items: baseline; }
+  .dname { font-weight: 800; color: var(--accent); min-width: 34px; }
+  .dtitle { font-weight: 700; }
+  .route { color: var(--muted); font-size: 14px; margin: 4px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--bg); font-variant-numeric: tabular-nums; }
+  .chip.up { color: var(--ok); }
+  .chip.down { color: var(--muted); }
+  .bar { height: 5px; border-radius: 99px; background: var(--bg); margin: 8px 0 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .sleep { font-size: 13px; color: var(--muted); }
+  .sleep b { color: var(--ink); font-weight: 600; }
+  .alt { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  dl.facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0; }
+  .reels { display: flex; flex-wrap: wrap; gap: 8px; }
+  .reels a { text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+  .reels a::before { content: "▶ "; color: var(--accent); }
+  .tally { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .tally .lbl { color: var(--muted); margin-right: 2px; }
+  .tally span.v { padding: 3px 10px; border-radius: 999px; background: var(--bg); font-weight: 700; }
+  .tally .y { color: var(--ok); } .tally .m { color: var(--maybe); } .tally .n { color: var(--no); }
+
+  .rows { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .row { display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .row:last-child { border-bottom: 0; }
+  .row .elev { font-weight: 800; font-size: 17px; min-width: 72px; font-variant-numeric: tabular-nums; }
+  .row .main { flex: 1; min-width: 0; }
+  .row .main b { display: block; }
+  .row .main small { color: var(--muted); font-size: 13px; display: block; }
+  .row .side { text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+  .verdict { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .verdict.good { background: var(--bg); background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .verdict.meh { background: var(--bg); background: color-mix(in srgb, var(--maybe) 18%, transparent); color: var(--maybe); }
+  .verdict.bad { background: var(--bg); color: var(--muted); }
+
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .note p:last-child { margin: 0; }
+
+  form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+  legend { font-weight: 700; margin-bottom: 8px; padding: 0; font-size: 17px; }
+  .hint { color: var(--muted); font-size: 14px; margin: -2px 0 10px; }
+  label.field { display: block; font-weight: 700; margin-bottom: 6px; font-size: 17px; }
+  input[type=text], textarea { width: 100%; font: inherit; font-size: 16px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  textarea { min-height: 96px; resize: vertical; }
+  .vote-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .vote-row:last-child { border-bottom: 0; }
+  .vote-row .vname { font-weight: 600; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .vote-row .vname .letter { width: 26px; height: 26px; font-size: 14px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { min-height: 44px; display: grid; place-items: center; cursor: pointer; font-size: 15px; font-weight: 600; border-left: 1px solid var(--line); user-select: none; -webkit-tap-highlight-color: transparent; }
+  .seg label:first-of-type { border-left: 0; }
+  .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .seg input[value=yes]:checked + label { background: var(--ok); color: #fff; }
+  .seg input[value=maybe]:checked + label { background: var(--maybe); color: #fff; }
+  .seg input[value=no]:checked + label { background: var(--no); color: #fff; }
+  .checks { display: grid; gap: 8px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+  .check .txt { flex: 1; font-weight: 600; }
+  .check small { display: block; color: var(--muted); font-weight: 400; }
+  .check .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .radios { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radios label { position: relative; }
+  .radios input { position: absolute; opacity: 0; pointer-events: none; }
+  .radios span { display: inline-flex; align-items: center; min-height: 42px; border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; cursor: pointer; font-size: 15px; -webkit-tap-highlight-color: transparent; }
+  .radios input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .radios input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #submitBtn { width: 100%; font-size: 17px; }
+  .status { margin-top: 12px; font-size: 15px; }
+  .status.ok { color: var(--ok); font-weight: 600; }
+  .status.err { color: var(--accent); font-weight: 600; }
+  .private { display: flex; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .25s ease; }
+  .sticky-cta.show { transform: none; }
+  .sticky-cta .btn { width: 100%; max-width: 728px; margin: 0 auto; display: flex; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sticky-cta { transition: none; } }
+
+  footer { padding: 32px 0 110px; color: var(--muted); font-size: 13px; }
+  footer ul { padding-left: 18px; margin: 6px 0 12px; }
+  footer li { margin: 3px 0; }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <img id="heroImg" alt="The Cinque Torri rock towers in the Ampezzo Dolomites" fetchpriority="high">
+  <a class="credit" id="heroCredit" target="_blank" rel="noopener"></a>
+  <div class="wrap">
+    <div class="eyebrow">Dolomites 2027 · 8 of us</div>
+    <h1>Which trip, and when?</h1>
+    <p>Thu–Sun from Munich, at least one night in a mountain hut, and a summit with a cross. Four options below. Have a look, then vote.</p>
+    <div class="pill-row">
+      <span class="pill">Thu–Sun (D is Wed–Sun)</span>
+      <span class="pill">Huts with beds for 8</span>
+      <span class="pill">~€360–955 p.p.</span>
+    </div>
+    <div class="counter" aria-live="polite">
+      <strong id="total">–</strong><span class="lbl">answers so far</span>
+      <span class="lead" id="leader">Loading the counter…</span>
+    </div>
+    <a class="btn" href="#vote">Vote now · 2 min</a>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#opt-A">A</a>
+    <a href="#opt-B">B</a>
+    <a href="#opt-C">C</a>
+    <a href="#opt-D">D</a>
+    <a href="#peaks">Peaks</a>
+    <a href="#huts">Huts</a>
+    <a href="#ferratas">Ferratas</a>
+    <a href="#travel">Travel</a>
+    <a href="#vote" class="vote">Vote</a>
+  </div>
+</nav>
+
+<section class="section" id="overview">
+  <div class="wrap">
+    <h2>At a glance</h2>
+    <p class="intro">Totals are hiking only, for all days together. Tap a card for the day-by-day plan.</p>
+    <div class="glance" id="glance"></div>
+  </div>
+</section>
+
+<section class="section" id="options">
+  <div class="wrap" id="optWrap"></div>
+</section>
+
+<section class="section" id="peaks">
+  <div class="wrap">
+    <h2>Peaks and high points</h2>
+    <p class="intro">Everything above 2,350 m that we'd stand on, highest first. ✝ = summit cross.</p>
+    <div class="rows" id="peakRows"></div>
+  </div>
+</section>
+
+<section class="section" id="huts">
+  <div class="wrap">
+    <h2>Huts: can 8 of us get beds?</h2>
+    <p class="intro">The options only use huts where 8 beds on one night is realistic if we book when booking opens (usually winter or early spring).</p>
+    <div class="rows" id="hutRows"></div>
+  </div>
+</section>
+
+<section class="section" id="ferratas">
+  <div class="wrap">
+    <h2>Via ferratas</h2>
+    <p class="intro">Grades go A (easy) to E (extreme). Anything on a ferrata needs a harness, ferrata set and helmet. Sports shops in Cortina and Bolzano rent sets.</p>
+    <div class="rows" id="ferrataRows"></div>
+  </div>
+</section>
+
+<section class="section" id="travel">
+  <div class="wrap">
+    <h2>Getting there</h2>
+    <div class="note">
+      <p><b>Only one of us has a licence.</b> A van means that person drives about 9 hours over the trip, plus mountain passes. A, B and C work fully by train and bus, so nobody has to.</p>
+      <p><b>Van:</b> a 9-seater (Sixt, Europcar and similar) is about €140–180 a day in Munich. Tolls about €50 return, fuel about €150 for A.</p>
+      <p><b>Train:</b> Munich → Bolzano or Brixen about 4 h. For A, train to Toblach, then bus 445 to Cortina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="vote">
+  <div class="wrap">
+    <h2>Your vote</h2>
+    <p class="private">🔒 Only the organiser sees names and answers. This page only shows totals. Send again with the same name to change your vote.</p>
+    <form id="survey" novalidate>
+      <fieldset>
+        <label class="field" for="name">Your name</label>
+        <input type="text" id="name" name="name" maxlength="60" autocomplete="given-name" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Would you do this option?</legend>
+        <div id="voteRows"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Which dates work for you?</legend>
+        <p class="hint">Tick every window you could make.</p>
+        <div class="checks" id="dateChecks"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Via ferrata comfort</legend>
+        <div class="radios" id="r-ferrata"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Getting there</legend>
+        <div class="radios" id="r-transport"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hut night</legend>
+        <div class="radios" id="r-sleep"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Budget per person (all in)</legend>
+        <div class="radios" id="r-budget"></div>
+      </fieldset>
+
+      <fieldset>
+        <label class="field" for="notes">Anything else?</label>
+        <p class="hint">Other dates, wishes, worries.</p>
+        <textarea id="notes" name="notes" maxlength="500"></textarea>
+      </fieldset>
+
+      <button type="submit" class="btn" id="submitBtn">Send my vote</button>
+      <div class="status" id="status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Distances, elevation, ferrata grades, hut sizes and costs come from hut and route pages. They are planning estimates; 2027 hut prices aren't out yet.</p>
+    <p><b>Photos</b> from Wikimedia Commons, shown unchanged under their licences:</p>
+    <ul id="credits"></ul>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta"><a class="btn" href="#vote">Vote now · 2 min</a></div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzOS__9m2w7X1WyB8cGP1rt69xsEDcWtqm908xT1p-Q-Qwe61fmAmoCY1d-Famg5t7suA/exec";
+
+const Q = "?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail";
+const BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0/";
+const BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
+
+const PHOTOS = {
+  cinque: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cinque_torri_giussani.jpg/1280px-Cinque_torri_giussani.jpg" + Q,
+    alt: "The Cinque Torri rock towers", place: "Cinque Torri",
+    author: "Mr. Spock", license: "CC BY-SA 3.0", licenseUrl: BY_SA_3,
+    page: "https://commons.wikimedia.org/wiki/File:Cinque_torri_giussani.jpg"
+  },
+  nuvolau: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Monte_Nuvolau_1.jpg/1280px-Monte_Nuvolau_1.jpg" + Q,
+    alt: "Monte Nuvolau", place: "Monte Nuvolau, 2,574 m",
+    author: "kallerna", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
+    page: "https://commons.wikimedia.org/wiki/File:Monte_Nuvolau_1.jpg"
+  },
+  gusela: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ra_Gusela%2C_view_from_its_slopes.jpg/1280px-Ra_Gusela%2C_view_from_its_slopes.jpg" + Q,
+    alt: "View from the slopes of Ra Gusela", place: "From the slopes of Ra Gusela",
+    author: "Marco Ober", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
+    page: "https://commons.wikimedia.org/wiki/File:Ra_Gusela,_view_from_its_slopes.jpg"
+  },
+  nuvolauTrail: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Forcella_Nuvolau%E2%80%93Nuvolau_lodge_trail.jpg/1280px-Forcella_Nuvolau%E2%80%93Nuvolau_lodge_trail.jpg" + Q,
+    alt: "Trail from Forcella Nuvolau up to the Nuvolau hut", place: "Trail up to Rifugio Nuvolau",
+    author: "Marco Ober", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
+    page: "https://commons.wikimedia.org/wiki/File:Forcella_Nuvolau%E2%80%93Nuvolau_lodge_trail.jpg"
+  },
+  vajolet: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Torri_del_Vaiolet.JPG/1280px-Torri_del_Vaiolet.JPG" + Q,
+    alt: "The Vajolet Towers seen from the Santner Pass", place: "Vajolet Towers from the Santner Pass",
+    author: "Vincenzo Gianferrari Pini", license: "CC BY-SA 2.5 IT", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/it/",
+    page: "https://commons.wikimedia.org/wiki/File:Torri_del_Vaiolet.JPG"
+  },
+  gartl: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Gartlh%C3%BCtte_und_Vajolett%C3%BCrme.jpg/1280px-Gartlh%C3%BCtte_und_Vajolett%C3%BCrme.jpg" + Q,
+    alt: "Gartlhütte below the Vajolet Towers", place: "Gartlhütte, our hut night, below the Vajolet Towers",
+    author: "Ansgar Koreng", license: "CC BY 3.0 DE", licenseUrl: "https://creativecommons.org/licenses/by/3.0/de/",
+    page: "https://commons.wikimedia.org/wiki/File:Gartlh%C3%BCtte_und_Vajolett%C3%BCrme.jpg",
+    pos: "center 35%"
+  },
+  funes: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/La_chiesa_di_S._Maddalena_e_le_Odle_sullo_sfondo.jpg/1280px-La_chiesa_di_S._Maddalena_e_le_Odle_sullo_sfondo.jpg" + Q,
+    alt: "St. Magdalena church in Val di Funes with the Geisler peaks behind", place: "St. Magdalena and the Geisler peaks, Val di Funes",
+    author: "Gigitreosei56", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
+    page: "https://commons.wikimedia.org/wiki/File:La_chiesa_di_S._Maddalena_e_le_Odle_sullo_sfondo.jpg"
+  },
+  putia: {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Peitlerkofel%2C_2875_m.jpg/1280px-Peitlerkofel%2C_2875_m.jpg" + Q,
+    alt: "Sass de Putia (Peitlerkofel), 2,875 m", place: "Sass de Putia, 2,875 m",
+    author: "2015 Michael 2015", license: "CC BY-SA 4.0", licenseUrl: BY_SA_4,
+    page: "https://commons.wikimedia.org/wiki/File:Peitlerkofel,_2875_m.jpg"
+  }
+};
+
+const HERO = "cinque";
+
+function tiktok(q) { return "https://www.tiktok.com/search?q=" + encodeURIComponent(q); }
+function youtube(q) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); }
+function insta(tag) { return "https://www.instagram.com/explore/tags/" + tag + "/"; }
+
+const OPTIONS = [
+  {
+    id: "A",
+    name: "Cinque Torri, Nuvolau & Averau",
+    short: "Cinque Torri & Averau",
+    sub: "Cortina · Thu–Sun · van or train + bus",
+    blurb: "WWI towers and trenches, two short easy ferratas, a night at Rifugio Averau with sunset on Nuvolau, the Lagazuoi tunnels, and Tre Cime on the way home.",
+    photos: ["nuvolau", "gusela", "nuvolauTrail"],
+    topPeak: 2778,
+    peaks: [
+      { elev: 2778, name: "Piccolo Lagazuoi", how: "cable car up, walk down the WWI tunnels" },
+      { elev: 2649, name: "Monte Averau", how: "short easy ferrata (A/B)", cross: true },
+      { elev: 2595, name: "Ra Gusela", how: "optional detour", },
+      { elev: 2574, name: "Monte Nuvolau", how: "hut on the summit" }
+    ],
+    days: [
+      { d: "Thu", t: "Travel + Cinque Torri", r: "Drive ~4.5 h (or train + bus). Chairlift up, loop through the towers and the WWI open-air museum.", km: 2, up: 130, down: 130, time: "1 h", sleep: "Cortina" },
+      { d: "Fri", t: "Ra Gusela, Nuvolau & Averau", r: "Passo Giau 2,236 m → Ferrata Ra Gusela → Nuvolau 2,574 m → Rifugio Averau → Ferrata Averau → Monte Averau 2,649 m.", km: 5, up: 780, down: 400, time: "4–5 h", sleep: "Rifugio Averau", hut: true },
+      { d: "Sat", t: "Down + Lagazuoi tunnels", r: "Averau → Passo Giau (path 452). Then Lagazuoi cable car up and down through the WWI tunnels.", km: 6, up: 0, down: 830, time: "1 h + 2–3 h", sleep: "Cortina, or Rifugio Lagazuoi (74 beds)" },
+      { d: "Sun", t: "Tre Cime loop", r: "The classic loop around the Drei Zinnen, then drive or train home.", km: 10, up: 340, down: 340, time: "3.5 h", sleep: "Home" }
+    ],
+    facts: [
+      ["Ferrata", "Ra Gusela and Averau, both short and easy (A/B)"],
+      ["Hut", "Rifugio Averau, 41 beds. Book early"],
+      ["Getting there", "Van, or train to Toblach + bus 445"],
+      ["Cost p.p.", "€520–800 by van · €510–860 by train"],
+      ["Best dates", "Thu 8–11 Jul or Thu 2–5 Sep 2027"],
+      ["Avoid", "1–4 Jul (Maratona dles Dolomites closes the passes)"]
+    ],
+    reels: [
+      ["TikTok: Rifugio Nuvolau", tiktok("rifugio nuvolau")],
+      ["TikTok: Cinque Torri", tiktok("cinque torri dolomites")],
+      ["YouTube: Averau ferrata", youtube("via ferrata averau")],
+      ["Instagram #cinquetorri", insta("cinquetorri")]
+    ]
+  },
+  {
+    id: "B",
+    name: "Rosengarten → Santner Pass → Schlern",
+    short: "Rosengarten & Schlern",
+    sub: "Bolzano area · Thu–Sun · train + bus",
+    blurb: "A proper hut-to-hut trip with no car. Up the Santner ferrata to the Vajolet Towers, across two high passes, and sunset from the Schlern summit cross.",
+    photos: ["vajolet", "gartl"],
+    topPeak: 2734,
+    peaks: [
+      { elev: 2734, name: "Santner Pass", how: "via ferrata B/C, hut at the top" },
+      { elev: 2601, name: "Passo Principe", how: "pass" },
+      { elev: 2598, name: "Molignon Pass", how: "pass" },
+      { elev: 2563, name: "Petz (Schlern)", how: "short walk from Schlernhaus, at sunset", cross: true }
+    ],
+    days: [
+      { d: "Thu", t: "Travel", r: "Train Munich → Bolzano (~4 h), bus up to Welschnofen.", travel: true, sleep: "Welschnofen" },
+      { d: "Fri", t: "Santner ferrata", r: "König Laurin chairlift → Kölner Hütte 2,337 m → Santner Pass Ferrata (~300 m cabled) → Rifugio Passo Santner 2,734 m for lunch → Gartlhütte.", km: 3.5, up: 400, down: 110, time: "3–3.5 h", sleep: "Gartlhütte", hut: true },
+      { d: "Sat", t: "Two passes to the Schlern", r: "Gartl → Vajolet → Passo Principe 2,601 m → Molignon Pass 2,598 m → Tierser Alpl → Schlernhaus. Petz summit at sunset.", km: 11, up: 650, down: 800, time: "5.5–6.5 h", sleep: "Schlernhaus", hut: true },
+      { d: "Sun", t: "Down over Alpe di Siusi", r: "Schlernhaus → Compatsch → gondola → bus 170 → train home.", km: 9.2, up: 210, down: 830, time: "3 h", sleep: "Home" }
+    ],
+    facts: [
+      ["Ferrata", "Santner Pass, B/C. Exposed in places; there's a walk-around"],
+      ["Huts", "Gartlhütte (45 dorm places) + Schlernhaus (120)"],
+      ["Getting there", "Train + bus, no car needed"],
+      ["Cost p.p.", "€410–700"],
+      ["Best dates", "Thu 22–25 Jul or Thu 26–29 Aug 2027"],
+      ["Note", "Two hut nights in a row, so pack light"]
+    ],
+    reels: [
+      ["TikTok: Santner Pass", tiktok("santner pass via ferrata")],
+      ["TikTok: Vajolet Towers", tiktok("vajolet towers")],
+      ["YouTube: Santner ferrata", youtube("santnerpass klettersteig")],
+      ["TikTok: Schlern / Sciliar", tiktok("schlernhaus sciliar")]
+    ]
+  },
+  {
+    id: "C",
+    name: "Val di Funes & Sass de Putia",
+    short: "Val di Funes & Putia",
+    sub: "Brixen area · Thu–Sun · train + bus (or van)",
+    blurb: "The gentlest and easiest to book. Geisler north faces on the Adolf Munkel trail, two nights in the same big hut, and the 2,875 m Sass de Putia with day packs.",
+    photos: ["funes", "putia"],
+    topPeak: 2875,
+    peaks: [
+      { elev: 2875, name: "Sass de Putia", how: "last 100–150 m partly cabled (I/A)", cross: true },
+      { elev: 2357, name: "Peitlerscharte", how: "pass below the summit" }
+    ],
+    days: [
+      { d: "Thu", t: "Travel", r: "Train to Brixen or Klausen, buses 340 + 341 into Val di Funes.", travel: true, sleep: "St. Magdalena" },
+      { d: "Fri", t: "Munkel trail to the hut", r: "Zanser Alm 1,685 m → Adolf Munkel Trail under the Geisler → Gampenalm → Schlüterhütte 2,306 m.", km: 12, up: 850, down: 250, time: "4.5–5 h", sleep: "Schlüterhütte", hut: true, alt: "Shorter: Zans straight up to the hut, +620 m, about 2 h." },
+      { d: "Sat", t: "Sass de Putia summit", r: "Hut → Peitlerscharte 2,357 m → Sass de Putia 2,875 m → back to the hut.", km: 8, up: 650, down: 650, time: "4–5 h", sleep: "Schlüterhütte (2nd night)", hut: true },
+      { d: "Sun", t: "Down + home", r: "Hut → Zanser Alm, bus and train home.", km: 4.5, up: 0, down: 620, time: "1.5 h", sleep: "Home" }
+    ],
+    facts: [
+      ["Ferrata", "Just the top of Sass de Putia, very short and easy"],
+      ["Hut", "Schlüterhütte, 85 places, 2 nights. Easiest to book"],
+      ["Getting there", "Train + bus, or van"],
+      ["Cost p.p.", "€360–610 by train · €370–550 by van"],
+      ["Best dates", "Thu 24–27 Jun or Thu 8–11 Jul 2027"],
+      ["Note", "Most elevation gain of A–C, but no exposed ferrata"]
+    ],
+    reels: [
+      ["TikTok: Sass de Putia", tiktok("sass de putia")],
+      ["TikTok: Val di Funes", tiktok("val di funes hike")],
+      ["YouTube: Adolf Munkel Weg", youtube("adolf munkel weg")],
+      ["Instagram #valdifunes", insta("valdifunes")]
+    ]
+  },
+  {
+    id: "D",
+    name: "Combo: Val di Funes + Cinque Torri",
+    short: "Combo Funes + Cortina",
+    sub: "Wed–Sun · van only",
+    blurb: "The best of C and A in five days. Most hiking and the most driving, all of it on our one driver.",
+    photos: ["funes", "cinque"],
+    topPeak: 2875,
+    peaks: [
+      { elev: 2875, name: "Sass de Putia", how: "from Würzjoch, top part cabled (I/A)", cross: true },
+      { elev: 2649, name: "Monte Averau", how: "short easy ferrata (A/B)", cross: true },
+      { elev: 2574, name: "Monte Nuvolau", how: "hut on the summit" }
+    ],
+    days: [
+      { d: "Wed", t: "Drive + Munkel trail", r: "Drive ~4 h, then the Adolf Munkel loop under the Geisler.", km: 9.2, up: 400, down: 400, time: "3.5 h", sleep: "St. Magdalena" },
+      { d: "Thu", t: "Sass de Putia", r: "Würzjoch 1,987 m → Peitlerscharte → Sass de Putia 2,875 m → back.", km: 11.8, up: 971, down: 971, time: "5 h", sleep: "St. Magdalena" },
+      { d: "Fri", t: "To Cortina + Cinque Torri", r: "Drive via Val Badia, Cinque Torri chairlift, walk over to Rifugio Averau.", km: 3, up: 300, time: "1–1.5 h", sleep: "Rifugio Averau", hut: true },
+      { d: "Sat", t: "Averau + Nuvolau", r: "Ferrata Averau → Monte Averau 2,649 m → Nuvolau 2,574 m → chairlift down.", km: 4, up: 400, down: 550, time: "3 h", sleep: "Cortina" },
+      { d: "Sun", t: "Tre Cime loop", r: "The classic loop around the Drei Zinnen, then drive home.", km: 10, up: 340, down: 340, time: "3.5 h", sleep: "Home" }
+    ],
+    facts: [
+      ["Ferrata", "Averau (A/B) + top of Sass de Putia (I/A)"],
+      ["Hut", "Rifugio Averau, 41 beds"],
+      ["Getting there", "Van only. Hardest on our one driver"],
+      ["Cost p.p.", "€600–955 (needs 3 vacation days)"],
+      ["Best dates", "Wed 7 – Sun 11 Jul 2027"],
+      ["Avoid", "1–4 Jul (Maratona dles Dolomites)"]
+    ],
+    reels: [
+      ["TikTok: Sass de Putia", tiktok("sass de putia")],
+      ["TikTok: Rifugio Averau", tiktok("rifugio averau")],
+      ["TikTok: Tre Cime loop", tiktok("tre cime di lavaredo loop")]
+    ]
+  }
+];
+
+const HIGHPOINTS = [
+  { elev: 2875, name: "Sass de Putia / Peitlerkofel", how: "Summit · last 100–150 m partly cabled (I/A)", cross: true, opts: ["C", "D"] },
+  { elev: 2778, name: "Piccolo Lagazuoi", how: "Summit · cable car up, tunnels down", opts: ["A"] },
+  { elev: 2734, name: "Santner Pass", how: "Pass with hut · via ferrata B/C", opts: ["B"] },
+  { elev: 2649, name: "Monte Averau", how: "Summit · short ferrata A/B", cross: true, opts: ["A", "D"] },
+  { elev: 2601, name: "Passo Principe", how: "Pass · hiking trail", opts: ["B"] },
+  { elev: 2598, name: "Molignon Pass", how: "Pass · hiking trail", opts: ["B"] },
+  { elev: 2595, name: "Ra Gusela", how: "Summit · optional detour", opts: ["A"] },
+  { elev: 2574, name: "Monte Nuvolau", how: "Summit with hut on top", opts: ["A", "D"] },
+  { elev: 2563, name: "Petz (Schlern)", how: "Summit · walk from Schlernhaus", cross: true, opts: ["B"] },
+  { elev: 2454, name: "Forcella Lavaredo (Tre Cime)", how: "Saddle · easy path", opts: ["A", "D"] },
+  { elev: 2357, name: "Peitlerscharte", how: "Pass · hiking trail", opts: ["C", "D"] }
+];
+
+const HUTS = [
+  { elev: 2457, name: "Schlernhaus", beds: "120 beds", opts: ["B"], verdict: "Easy for 8", cls: "good" },
+  { elev: 2306, name: "Schlüterhütte", beds: "85 places", opts: ["C"], verdict: "Easy for 8", cls: "good" },
+  { elev: 2752, name: "Rifugio Lagazuoi", beds: "74 beds", opts: ["A"], verdict: "Realistic", cls: "good" },
+  { elev: 2621, name: "Gartlhütte (Rif. Re Alberto)", beds: "45 dorm places", opts: ["B"], verdict: "Realistic, book early", cls: "meh" },
+  { elev: 2413, name: "Rifugio Averau", beds: "41 beds", opts: ["A", "D"], verdict: "Realistic, book early", cls: "meh" },
+  { elev: 2575, name: "Rifugio Nuvolau", beds: "24 beds", opts: [], verdict: "Stretch for 8", cls: "bad" },
+  { elev: 2734, name: "Rifugio Passo Santner", beds: "~12 beds", opts: [], verdict: "Lunch stop only", cls: "bad" }
+];
+
+const FERRATAS = [
+  { grade: "A/B", name: "Ra Gusela", top: "Up towards Nuvolau 2,574 m", what: "Two short cabled bits, more a protected path", opts: ["A"] },
+  { grade: "A/B", name: "Averau", top: "Monte Averau 2,649 m ✝", what: "Short (60–100 m cabled), same way up and down", opts: ["A", "D"] },
+  { grade: "B/C", name: "Santner Pass", top: "Santner Pass 2,734 m", what: "A real ferrata, exposed in places. Walk-around exists", opts: ["B"] },
+  { grade: "I/A", name: "Sass de Putia", top: "Sass de Putia 2,875 m ✝", what: "Last 100–150 m partly cabled, harness recommended", opts: ["C", "D"] }
+];
+
+const DATES = [
+  { id: "jun24", label: "Thu 24 – Sun 27 Jun", note: "Early season. Best for C" },
+  { id: "jul08", label: "Thu 8 – Sun 11 Jul", note: "Works for all. D would start Wed 7 Jul" },
+  { id: "jul22", label: "Thu 22 – Sun 25 Jul", note: "Best for B" },
+  { id: "aug26", label: "Thu 26 – Sun 29 Aug", note: "Good for B. Busier (school holidays)" },
+  { id: "sep02", label: "Thu 2 – Sun 5 Sep", note: "Settled weather. Best for A" }
+];
+
+const RADIOS = {
+  ferrata: [["none", "Rather none"], ["easy", "Easy ones (A/B)"], ["bc", "B/C is fine too"]],
+  transport: [["van", "Van (one driver)"], ["train", "Train + bus"], ["either", "Either"]],
+  sleep: [["dorm", "Dorm is fine"], ["room", "I'd pay more for a room"], ["either", "Either"]],
+  budget: [["under500", "Under €500"], ["500-700", "€500–700"], ["700plus", "€700+ is OK"]]
+};
+
+const fmt = n => n.toLocaleString("en-US");
+const fmtKm = n => (Math.round(n * 10) / 10).toLocaleString("en-US");
+
+function el(tag, attrs, text) {
+  const node = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function totals(o) {
+  let km = 0, up = 0;
+  for (const d of o.days) { km += d.km || 0; up += d.up || 0; }
+  return { km, up, days: o.days.length };
+}
+
+function imgEl(key, eager) {
+  const p = PHOTOS[key];
+  const img = el("img", { src: p.src, alt: p.alt, decoding: "async" });
+  img.loading = eager ? "eager" : "lazy";
+  if (p.pos) img.style.objectPosition = p.pos;
+  img.addEventListener("error", () => img.parentElement && img.parentElement.classList.add("img-fallback"));
+  return img;
+}
+
+function creditLink(p) {
+  const a = el("a", { href: p.page, target: "_blank", rel: "noopener" }, "Photo: " + p.author + ", " + p.license);
+  return a;
+}
+
+function renderHero() {
+  const p = PHOTOS[HERO];
+  const img = document.getElementById("heroImg");
+  img.src = p.src;
+  img.addEventListener("error", () => { img.style.display = "none"; });
+  const c = document.getElementById("heroCredit");
+  c.href = p.page;
+  c.textContent = p.place + " · " + p.author + ", " + p.license;
+}
+
+function renderGlance() {
+  const wrap = document.getElementById("glance");
+  for (const o of OPTIONS) {
+    const t = totals(o);
+    const a = el("a", { class: "gcard", href: "#opt-" + o.id });
+    const head = el("div", { class: "head" });
+    head.append(el("span", { class: "letter" }, o.id), el("span", { class: "name" }, o.short));
+    const nums = el("div", { class: "nums" });
+    nums.append(el("div", null, fmtKm(t.km) + "\u00a0km"), el("div", null, "↑" + fmt(t.up) + "\u00a0m"));
+    nums.append(el("small", null, t.days + " days · " + o.sub.split(" · ")[0]));
+    const top = o.peaks.reduce((m, p) => p.elev > m.elev ? p : m, o.peaks[0]);
+    const meta = el("div", { class: "meta" }, "Top: " + top.name + " " + fmt(top.elev) + "\u00a0m");
+    const huts = el("div", { class: "meta" }, o.facts.find(f => f[0].startsWith("Hut"))[1].split(".")[0]);
+    const cost = el("div", { class: "cost" }, o.facts.find(f => f[0] === "Cost p.p.")[1].split(" · ")[0]);
+    a.append(head, nums, meta, huts, cost);
+    wrap.append(a);
+  }
+}
+
+function renderOptions() {
+  const wrap = document.getElementById("optWrap");
+  for (const o of OPTIONS) {
+    const t = totals(o);
+    const sec = el("article", { class: "opt", id: "opt-" + o.id });
+
+    const gal = el("div", { class: "gallery" });
+    o.photos.forEach((key, i) => {
+      const p = PHOTOS[key];
+      const fig = el("figure");
+      fig.append(imgEl(key, false));
+      const cap = el("figcaption");
+      cap.append(document.createTextNode(p.place + " · "), creditLink(p));
+      fig.append(cap);
+      if (o.photos.length > 1) fig.append(el("span", { class: "count" }, (i + 1) + "/" + o.photos.length + (i === 0 ? " · swipe" : "")));
+      gal.append(fig);
+    });
+    sec.append(gal);
+
+    const body = el("div", { class: "opt-body" });
+    const head = el("div", { class: "opt-head" });
+    const ht = el("div");
+    ht.append(el("h2", null, o.name), el("p", { class: "sub" }, o.sub));
+    head.append(el("span", { class: "letter" }, o.id), ht);
+    body.append(head, el("p", { class: "blurb" }, o.blurb));
+
+    const stats = el("div", { class: "stats" });
+    for (const [v, l] of [[t.days, "days"], [fmtKm(t.km), "km total"], ["↑" + fmt(t.up), "m up"], [fmt(o.topPeak), "m top"]]) {
+      const s = el("div", { class: "stat" });
+      s.append(el("b", null, String(v)), el("span", null, l));
+      stats.append(s);
+    }
+    body.append(stats);
+
+    body.append(el("h3", null, "Peaks"));
+    const pl = el("ul", { class: "peaklist" });
+    for (const p of o.peaks) {
+      const li = el("li");
+      li.append(el("span", { class: "elev" }, fmt(p.elev) + "\u00a0m"));
+      const txt = el("span");
+      txt.append(document.createTextNode(p.name + " "));
+      if (p.cross) txt.append(el("span", { class: "tag cross" }, "cross"));
+      txt.append(el("br"), el("span", { class: "how" }, p.how));
+      li.append(txt);
+      pl.append(li);
+    }
+    body.append(pl);
+
+    body.append(el("h3", null, "Day by day"));
+    const ol = el("ol", { class: "days" });
+    for (const d of o.days) {
+      const li = el("li");
+      const top = el("div", { class: "day-top" });
+      top.append(el("span", { class: "dname" }, d.d), el("span", { class: "dtitle" }, d.t));
+      li.append(top, el("p", { class: "route" }, d.r));
+      const chips = el("div", { class: "chips" });
+      if (d.travel) {
+        chips.append(el("span", { class: "chip" }, "Travel day"));
+      } else {
+        chips.append(el("span", { class: "chip" }, fmtKm(d.km) + "\u00a0km"));
+        chips.append(el("span", { class: "chip up" }, "↑ " + fmt(d.up) + "\u00a0m"));
+        if (d.down !== undefined) chips.append(el("span", { class: "chip down" }, "↓ " + fmt(d.down) + "\u00a0m"));
+        chips.append(el("span", { class: "chip" }, d.time));
+      }
+      li.append(chips);
+      if (!d.travel) {
+        const bar = el("div", { class: "bar", "aria-hidden": "true" });
+        const fill = el("i");
+        fill.style.width = Math.min(100, Math.round((d.up / 1000) * 100)) + "%";
+        bar.append(fill);
+        li.append(bar);
+      }
+      const sl = el("div", { class: "sleep" });
+      sl.append(document.createTextNode(d.hut ? "🛖 Hut night: " : "Sleep: "), el("b", null, d.sleep));
+      li.append(sl);
+      if (d.alt) li.append(el("div", { class: "alt" }, d.alt));
+      ol.append(li);
+    }
+    body.append(ol);
+
+    body.append(el("h3", null, "Good to know"));
+    const dl = el("dl", { class: "facts" });
+    for (const [k, v] of o.facts) dl.append(el("dt", null, k), el("dd", null, v));
+    body.append(dl);
+
+    body.append(el("h3", null, "Watch videos"));
+    const reels = el("div", { class: "reels" });
+    for (const [label, href] of o.reels) reels.append(el("a", { href, target: "_blank", rel: "noopener" }, label));
+    body.append(reels);
+
+    const tally = el("div", { class: "tally", id: "tally-" + o.id });
+    tally.append(el("span", { class: "lbl" }, "Votes so far:"), el("span", { class: "v y" }, "yes –"), el("span", { class: "v m" }, "maybe –"), el("span", { class: "v n" }, "no –"));
+    body.append(tally);
+
+    sec.append(body);
+    wrap.append(sec);
+  }
+}
+
+function optTags(opts) {
+  const span = el("span");
+  for (const id of opts) span.append(el("span", { class: "tag" }, id), document.createTextNode(" "));
+  if (!opts.length) span.append(el("span", { class: "tag grey" }, "not used"));
+  return span;
+}
+
+function renderLists() {
+  const pr = document.getElementById("peakRows");
+  for (const p of HIGHPOINTS) {
+    const row = el("div", { class: "row" });
+    const main = el("div", { class: "main" });
+    const b = el("b");
+    b.append(document.createTextNode(p.name + " "));
+    if (p.cross) b.append(el("span", { class: "tag cross" }, "cross"));
+    main.append(b, el("small", null, p.how));
+    const side = el("div", { class: "side" });
+    side.append(optTags(p.opts));
+    row.append(el("div", { class: "elev" }, fmt(p.elev) + "\u00a0m"), main, side);
+    pr.append(row);
+  }
+
+  const hr = document.getElementById("hutRows");
+  for (const h of HUTS) {
+    const row = el("div", { class: "row" });
+    const main = el("div", { class: "main" });
+    main.append(el("b", null, h.name), el("small", null, fmt(h.elev) + "\u00a0m · " + h.beds));
+    const side = el("div", { class: "side" });
+    side.append(el("span", { class: "verdict " + h.cls }, h.verdict), optTags(h.opts));
+    row.append(main, side);
+    hr.append(row);
+  }
+
+  const fr = document.getElementById("ferrataRows");
+  for (const f of FERRATAS) {
+    const row = el("div", { class: "row" });
+    const main = el("div", { class: "main" });
+    main.append(el("b", null, f.name), el("small", null, f.top), el("small", null, f.what));
+    const side = el("div", { class: "side" });
+    side.append(optTags(f.opts));
+    row.append(el("div", { class: "elev" }, f.grade), main, side);
+    fr.append(row);
+  }
+
+  const cr = document.getElementById("credits");
+  for (const key of Object.keys(PHOTOS)) {
+    const p = PHOTOS[key];
+    const li = el("li");
+    li.append(el("a", { href: p.page, target: "_blank", rel: "noopener" }, p.place), document.createTextNode(" by " + p.author + ", "), el("a", { href: p.licenseUrl, target: "_blank", rel: "noopener" }, p.license));
+    cr.append(li);
+  }
+}
+
+function renderForm() {
+  const rows = document.getElementById("voteRows");
+  for (const o of OPTIONS) {
+    const row = el("div", { class: "vote-row" });
+    const nm = el("div", { class: "vname" });
+    nm.append(el("span", { class: "letter" }, o.id), document.createTextNode(o.name));
+    row.append(nm);
+    const seg = el("div", { class: "seg", role: "radiogroup", "aria-label": "Option " + o.id });
+    for (const v of ["yes", "maybe", "no"]) {
+      const id = "v-" + o.id + "-" + v;
+      seg.append(el("input", { type: "radio", name: "vote-" + o.id, id, value: v }));
+      seg.append(el("label", { for: id }, v[0].toUpperCase() + v.slice(1)));
+    }
+    row.append(seg);
+    rows.append(row);
+  }
+  const checks = document.getElementById("dateChecks");
+  for (const d of DATES) {
+    const label = el("label", { class: "check" });
+    const box = el("input", { type: "checkbox", name: "dates", value: d.id });
+    const text = el("div", { class: "txt" });
+    text.append(document.createTextNode(d.label), el("small", null, d.note));
+    label.append(box, text, el("span", { class: "count", id: "count-" + d.id }, ""));
+    checks.append(label);
+  }
+  for (const [name, opts] of Object.entries(RADIOS)) {
+    const box = document.getElementById("r-" + name);
+    for (const [value, text] of opts) {
+      const label = el("label");
+      label.append(el("input", { type: "radio", name, value }), el("span", null, text));
+      box.append(label);
+    }
+  }
+}
+
+function setStatus(msg, kind) {
+  const s = document.getElementById("status");
+  s.textContent = msg;
+  s.className = "status " + (kind || "");
+}
+
+async function loadCounts() {
+  const leader = document.getElementById("leader");
+  if (!SCRIPT_URL) { leader.textContent = "Voting opens soon."; return; }
+  try {
+    const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+    const data = await res.json();
+    const total = Number(data.total) || 0;
+    document.getElementById("total").textContent = String(total);
+    let best = null;
+    for (const o of OPTIONS) {
+      const c = (data.options && data.options[o.id]) || {};
+      const spans = document.getElementById("tally-" + o.id).querySelectorAll(".v");
+      const y = Number(c.yes) || 0, m = Number(c.maybe) || 0, n = Number(c.no) || 0;
+      spans[0].textContent = "yes " + y;
+      spans[1].textContent = "maybe " + m;
+      spans[2].textContent = "no " + n;
+      const score = y * 2 + m;
+      if (score > 0 && (!best || score > best.score)) best = { id: o.id, name: o.short, score };
+    }
+    for (const d of DATES) {
+      const n = Number(data.dates && data.dates[d.id]) || 0;
+      document.getElementById("count-" + d.id).textContent = n ? n + " can" : "";
+    }
+    leader.textContent = best ? "Leading: " + best.id + " · " + best.name : (total ? "No clear favourite yet." : "Be the first to vote.");
+  } catch (e) {
+    leader.textContent = "Counter unavailable right now.";
+  }
+}
+
+async function submit(ev) {
+  ev.preventDefault();
+  const form = ev.target;
+  const name = form.elements.name.value.trim();
+  if (!name) { setStatus("Please add your name.", "err"); form.elements.name.focus(); return; }
+  const votes = {};
+  for (const o of OPTIONS) {
+    const pick = form.querySelector('input[name="vote-' + o.id + '"]:checked');
+    votes[o.id] = pick ? pick.value : "";
+  }
+  if (!Object.values(votes).some(Boolean)) { setStatus("Vote on at least one option.", "err"); return; }
+  const pickOf = n => (form.querySelector('input[name="' + n + '"]:checked') || {}).value || "";
+  const payload = {
+    name,
+    votes,
+    dates: [...form.querySelectorAll('input[name="dates"]:checked')].map(i => i.value),
+    ferrata: pickOf("ferrata"),
+    transport: pickOf("transport"),
+    sleep: pickOf("sleep"),
+    budget: pickOf("budget"),
+    notes: form.elements.notes.value.trim()
+  };
+  if (!SCRIPT_URL) { setStatus("Voting isn't open yet. Try again later.", "err"); return; }
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  setStatus("Sending…");
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    setStatus("Thanks " + name + ", your vote is in. Send again any time to change it.", "ok");
+    setTimeout(loadCounts, 1500);
+  } catch (e) {
+    setStatus("That didn't go through. Check your connection and try again.", "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function stickyCta() {
+  const cta = document.getElementById("stickyCta");
+  if (!("IntersectionObserver" in window)) return;
+  let heroVisible = true, voteVisible = false;
+  const update = () => cta.classList.toggle("show", !heroVisible && !voteVisible);
+  new IntersectionObserver(e => { heroVisible = e[0].isIntersecting; update(); }).observe(document.getElementById("top"));
+  new IntersectionObserver(e => { voteVisible = e[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(document.getElementById("vote"));
+}
+
+renderHero();
+renderGlance();
+renderOptions();
+renderLists();
+renderForm();
+document.getElementById("survey").addEventListener("submit", submit);
+stickyCta();
+loadCounts();
+</script>
+</body>
+</html>
